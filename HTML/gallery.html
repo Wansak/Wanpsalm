@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Our Memories | Gallery</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Quicksand:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#ff4d6d',
+                        secondary: '#ffccd5',
+                        accent: '#fff0f3',
+                        paper: '#fffef2',
+                        wood: '#5d4037',
+                        dark: '#4a3a3a'
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float-slow': 'floatUp 8s linear infinite'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ffccd5;
+            --accent: #fff0f3;
+            --paper: #fffef2;
+            --wood: #5d4037;
+            --dark: #4a3a3a;
+        }
+
+        body, input, button, select, textarea { 
+            font-family: 'Quicksand', sans-serif; 
+            background: #fdfaf8; 
+            color: var(--dark); 
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        .font-dancing { font-family: 'Dancing Script', cursive; }
+        .font-signature { font-family: 'Great Vibes', cursive; text-transform: none; }
+
+        /* --- LOGO ANIMATION --- */
+        .nav-wrapper { 
+            display: flex; justify-content: space-between; align-items: center; 
+            width: 100%; height: 100%; 
+        }
+        .logo-box {
+            width: 160px; margin-top: -10px; transition: width 0.3s ease; flex-shrink: 0; 
+        }
+        .drawing-path { 
+            stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: drawLine 6s ease-out forwards; filter: drop-shadow(0 0 4px rgba(255, 77, 109, 0.2)); 
+        }
+        @keyframes drawLine { to { stroke-dashoffset: 0; } }
+
+        /* --- BOOK ALBUM COVER --- */
+        .book-album-cover {
+            background: var(--paper);
+            aspect-ratio: 3/4;
+            border-radius: 4px 12px 12px 4px;
+            border-left: 18px solid var(--primary);
+            box-shadow: 10px 10px 25px rgba(0,0,0,0.08);
+            padding: 24px 16px 24px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            will-change: transform, box-shadow;
+        }
+        .book-album-cover::before {
+            content: "";
+            position: absolute;
+            left: 8px; top: 0; bottom: 0; width: 30px;
+            background-image: radial-gradient(circle, #444 15%, transparent 20%), linear-gradient(to right, transparent 40%, #bbb 45%, #888 50%, #bbb 55%, transparent 60%);
+            background-size: 30px 25px;
+            z-index: 5;
+            opacity: 0.8;
+        }
+        .book-album-cover:hover {
+            transform: translateY(-15px) rotateY(-8deg);
+            box-shadow: 20px 25px 45px rgba(255, 77, 109, 0.2);
+        }
+        .gold-plate {
+            background: linear-gradient(135deg, #d4af37, #f1d592, #d4af37);
+            color: var(--wood);
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 1px;
+            border: 1px solid #b8860b;
+            letter-spacing: 1.5px;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.15);
+            text-transform: uppercase;
+            display: inline-block;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        /* --- NOTEBOOK CONTAINER SPREAD --- */
+        .notebook-container {
+            background-color: var(--paper);
+            background-image: linear-gradient(#e5e5e5 1px, transparent 1px);
+            background-size: 100% 30px;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.04);
+            position: relative;
+            padding: 50px 40px;
+            min-height: 75vh;
+            border: 1px solid #e8dfd5;
+            transition: all 0.3s ease;
+        }
+        .notebook-container::before {
+            content: "";
+            position: absolute;
+            left: 20px; top: 0; bottom: 0;
+            width: 30px;
+            background-image: radial-gradient(circle, #444 20%, transparent 25%);
+            background-size: 30px 30px;
+            opacity: 0.06;
+        }
+
+        /* --- POLAROID FRAME & TAPE --- */
+        .notebook-page-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        .polaroid-frame { 
+            background: #ffffff; 
+            padding: 12px 12px 36px 12px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03); 
+            border: 1px solid rgba(0,0,0,0.015); 
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            cursor: zoom-in;
+            position: relative;
+            will-change: transform, box-shadow;
+        }
+        .polaroid-frame::after {
+            content: "";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            width: 50px;
+            height: 18px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(0,0,0,0.03);
+            transform: translateX(-50%) rotate(var(--tape-rot, -3deg));
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+            backdrop-filter: blur(1px);
+            z-index: 5;
+        }
+        .polaroid-frame:hover { 
+            transform: scale(1.04) rotate(0.5deg) !important; 
+            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+            z-index: 40; 
+        }
+        .polaroid-content { 
+            width: 100%; 
+            aspect-ratio: 1/1; 
+            object-fit: cover; 
+            display: block; 
+            border-radius: 1px; 
+            transition: filter 0.3s ease;
+        }
+
+        /* --- PHOTO FILTERS --- */
+        .filter-normal { filter: none; }
+        .filter-vintage { filter: sepia(0.5) contrast(0.95) brightness(0.95); }
+        .filter-warm { filter: sepia(0.15) saturate(1.3) hue-rotate(-10deg); }
+        .filter-bw { filter: grayscale(1) contrast(1.1); }
+
+        /* --- BUTTONS --- */
+        .page-btn {
+            background: white;
+            border: 1px solid var(--secondary);
+            padding: 8px 24px;
+            border-radius: 24px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: var(--primary);
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.01);
+        }
+        .page-btn:disabled { opacity: 0.25; cursor: not-allowed; box-shadow: none; }
+        .page-btn:hover:not(:disabled) { 
+            background: var(--primary); 
+            color: white; 
+            border-color: var(--primary); 
+            transform: translateY(-1px); 
+            box-shadow: 0 4px 12px rgba(255,77,109,0.18); 
+        }
+
+        /* --- MUSIC UTILITIES --- */
+        #music-toggle { 
+            position: fixed; 
+            bottom: 25px; 
+            right: 25px; 
+            z-index: 1001; 
+            background: white; 
+            border: 1px solid var(--secondary); 
+            width: 50px; 
+            height: 50px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            cursor: pointer; 
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.15); 
+            transition: transform 0.2s ease;
+        }
+        #music-toggle:hover { transform: scale(1.08); }
+        .audio-wave { display: flex; justify-content: center; align-items: center; gap: 2px; height: 16px; width: 20px; }
+        .audio-bar { width: 3px; height: 100%; background-color: var(--primary); border-radius: 2px; transform-origin: bottom; }
+        .playing .audio-bar { animation: bounce 0.8s ease-in-out infinite alternate; }
+        .playing .audio-bar:nth-child(2) { animation-delay: 0.2s; }
+        .playing .audio-bar:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes bounce { 0% { transform: scaleY(0.3); } 100% { transform: scaleY(1.1); } }
+
+        /* --- DECORATIONS & LIGHTBOX SPECIALS --- */
+        .heart { position: fixed; bottom: -10%; user-select: none; pointer-events: none; z-index: 5; animation: float linear forwards; }
+        @keyframes float { 0% { transform: translateY(0px) rotate(0deg); opacity: 0; } 50% { opacity: 0.7; } 100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; } }
+        #scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--primary); width: 0%; z-index: 2000; transition: width 0.1s ease-out; }
+        
+        #lightbox-media { 
+            width: 100%; aspect-ratio: 1/1.15; background-color: #121212; 
+            display: flex; align-items: center; justify-content: center; overflow: hidden; 
+        }
+        #lightbox-media video, #lightbox-media img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        
+        /* Lightbox Image Zoom Feature Style */
+        .zoom-enabled { cursor: zoom-in; }
+        .zoomed-in { transform: scale(1.5); cursor: zoom-out; transition: transform 0.3s ease; }
+
+        /* --- BACK TO TOP BUTTON --- */
+        #back-to-top {
+            position: fixed;
+            bottom: 90px;
+            right: 25px;
+            z-index: 1000;
+            background: white;
+            border: 1px solid var(--secondary);
+            color: var(--primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        #back-to-top.visible { opacity: 1; visibility: visible; }
+        #back-to-top:hover { transform: translateY(-3px); background: var(--accent); }
+
+        /* --- MOBILE ADAPTATIONS --- */
+        @media (max-width: 720px) {
+            .notebook-page-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+            .notebook-container { padding: 30px 15px 30px 35px; border-radius: 6px; }
+            .notebook-container::before { left: 10px; width: 20px; background-size: 20px 20px; }
+            .page-btn { padding: 6px 16px !important; font-size: 11px !important; }
+            .logo-box { width: 130px !important; }
+            .polaroid-frame { padding: 6px 6px 26px 6px !important; }
+            .book-album-cover { border-left-width: 10px; padding: 20px 12px 20px 24px; }
+            .book-album-cover::before { left: 4px; width: 15px; background-size: 15px 20px; }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden antialiased selection:bg-primary/10">
+
+    <div id="heart-bg" class="fixed inset-0 pointer-events-none z-0"></div>
+    <div id="scroll-progress"></div>
+
+    <button id="back-to-top" onclick="scrollToTop()" title="Back to Top">❤️</button>
+
+    <div class="fixed bottom-6 right-6 flex items-center gap-3 z-[1001]">
+        <div id="song-banner" class="bg-white/90 backdrop-blur-md border border-secondary/40 px-3 py-1.5 rounded-full shadow-sm text-[11px] font-medium tracking-wide text-dark/70 transition-all duration-300 transform translate-x-2 opacity-0 pointer-events-none hidden sm:block">
+            🌸 Now Playing: <span class="text-primary font-bold">10CM - 봄눈</span>
+        </div>
+        <button id="music-toggle" onclick="toggleMusic()" class="!relative !bottom-0 !right-0">
+            <div id="audio-wave-container" class="audio-wave">
+                <div class="audio-bar"></div>
+                <div class="audio-bar"></div>
+                <div class="audio-bar"></div>
+            </div>
+        </button>
+    </div>
+    
+    <audio id="bg-music" loop>
+        <source src="../MUSIC/[선재 업고 튀어 (Lovely Runner) OST Part 8] 10CM - 봄눈 (Spring Snow) MV.mp3" type="audio/mpeg">
+    </audio>
+
+    <nav class="sticky top-0 bg-white/80 backdrop-blur-xl border-b border-gray-100 z-[1000] shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-20 nav-wrapper">
+            <div class="logo-box">
+                <svg viewBox="0 0 180 60" class="font-signature w-full h-full">
+                    <text x="0" y="45" fill="none" stroke="#ff4d6d" stroke-width="1.5" class="drawing-path text-3xl">Our Story</text>
+                    <text id="final-text" x="0" y="45" fill="#ff4d6d" class="opacity-0 transition-opacity duration-1000 text-3xl">Our Story</text>
+                </svg>
+            </div>
+            
+            <div id="live-day-counter" class="hidden sm:flex items-center gap-1.5 px-3 py-1 bg-accent border border-secondary/40 rounded-full font-bold text-primary text-[11px] tracking-wider uppercase">
+                ✨ <span id="days-count-span">...</span> Days Together ✨
+            </div>
+            
+            <div class="flex items-center gap-4 md:gap-8">
+                <a href="../index.html" class="font-bold text-gray-400 border-b-2 border-transparent hover:text-primary hover:border-primary transition-all uppercase text-[10px] md:text-xs tracking-widest py-2">Timeline</a>
+                <button id="nav-photos" onclick="switchTab('photos')" class="font-bold text-gray-400 border-b-2 border-transparent hover:text-primary hover:border-primary transition-all uppercase text-[10px] md:text-xs tracking-widest py-2">Albums</button>
+                <button id="nav-videos" onclick="switchTab('videos')" class="font-bold text-gray-400 border-b-2 border-transparent hover:text-primary hover:border-primary transition-all uppercase text-[10px] md:text-xs tracking-widest py-2">Videos</button>
+                <button onclick="handleLogout()" class="font-bold text-primary/60 hover:text-primary transition-all uppercase text-[10px] md:text-xs tracking-widest py-2 border-b-2 border-transparent">Log Out</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 md:px-6 py-12 relative z-10">
+        
+        <div id="search-filter-container" class="max-w-xl mx-auto mb-10 animate-in fade-in duration-500 flex flex-col md:flex-row gap-4 items-center bg-white/40 p-4 rounded-2xl border border-secondary/20 backdrop-blur-sm">
+            <div class="relative flex items-center bg-white border border-secondary/30 rounded-full px-4 py-2 shadow-sm w-full">
+                <span class="text-sm mr-2">🔍</span>
+                <input type="text" id="gallery-search-input" oninput="handleSearchFilter(this.value)" placeholder="Search albums or chapters..." class="w-full bg-transparent border-none text-xs font-medium focus:outline-none placeholder:text-dark/30">
+            </div>
+            
+            <div class="flex items-center gap-2 w-full md:w-auto justify-end">
+                <select id="global-tone-filter" onchange="handleGlobalFilterChange(this.value)" class="bg-white border border-secondary/30 rounded-full px-3 py-2 text-xs font-bold text-dark/70 focus:outline-none shadow-sm cursor-pointer hover:border-primary/50 transition-colors">
+                    <option value="normal">✨ Tone: Original</option>
+                    <option value="vintage">⏳ Tone: Vintage</option>
+                    <option value="warm">🌸 Tone: Warm Feel</option>
+                    <option value="bw">🎞️ Tone: Noir B&W</option>
+                </select>
+
+                <button id="favorites-toggle-btn" onclick="toggleFavoritesFilter()" class="flex items-center gap-1.5 px-4 py-2 bg-white border border-secondary/40 rounded-full text-xs font-bold text-gray-400 hover:text-primary transition-all shadow-sm whitespace-nowrap">
+                    <span>❤️</span> Favorites (<span id="fav-badge-count">0</span>)
+                </button>
+            </div>
+        </div>
+
+        <div id="photos-tab" class="tab-content block">
+            <div id="album-select-view" class="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-10 max-w-5xl mx-auto"></div>
+            
+            <div id="month-select-view" class="hidden animate-in fade-in slide-in-from-bottom-6 duration-500">
+                <div class="grid grid-cols-3 items-center mb-10 w-full">
+                    <div class="text-left">
+                        <button onclick="backToAlbums()" class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-primary hover:text-primary/70 transition-colors flex items-center gap-1">← <span class="hidden sm:inline">Back to </span>Volumes</button>
+                    </div>
+                    <div class="text-center">
+                        <h2 class="font-dancing text-2xl md:text-4xl text-primary whitespace-nowrap">Select Chapter</h2>
+                    </div>
+                    <div class="text-right"></div>
+                </div>
+                <div id="month-links-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-10 max-w-5xl mx-auto"></div>
+            </div>
+
+            <div id="grid-spread-view" class="hidden animate-in fade-in slide-in-from-bottom-6 duration-500">
+                <div class="grid grid-cols-3 items-center mb-10 w-full">
+                    <div class="text-left">
+                        <button id="close-notebook-btn" onclick="closeFolder()" class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-primary hover:text-primary/70 transition-colors flex items-center gap-1">← Close</button>
+                    </div>
+                    <div class="text-center">
+                        <h2 id="spread-title" class="font-dancing text-2xl md:text-4xl text-primary whitespace-nowrap"></h2>
+                    </div>
+                    <div class="text-right">
+                        <span id="items-stat-count" class="hidden sm:inline-block bg-accent text-primary px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border border-secondary/30 shadow-sm">0 Items</span>
+                    </div>
+                </div>
+
+                <div class="notebook-container">
+                    <div id="photo-grid" class="notebook-page-grid"></div>
+                    
+                    <div class="flex justify-center items-center gap-4 md:gap-6 mt-16 pt-8 border-t border-gray-100/60">
+                        <button id="prev-page" class="page-btn" onclick="changePage(-1)">Prev</button>
+                        <span id="page-num" class="font-bold text-dark/50 text-xs tracking-wider bg-white px-5 py-1.5 rounded-full border border-gray-100 shadow-sm min-w-[100px] text-center">Page 1</span>
+                        <button id="next-page" class="page-btn" onclick="changePage(1)">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="videos-tab" class="tab-content hidden animate-in fade-in duration-500">
+            <div id="main-video-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+        </div>
+
+    </main>
+
+    <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 bg-black/90 backdrop-blur-xl hidden items-center justify-center z-[10000] p-4 select-none">
+        
+        <button onclick="navigateLightbox(-1); event.stopPropagation();" class="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl transition-all border border-white/10 shadow-lg z-50">
+            ‹
+        </button>
+
+        <div class="polaroid-frame relative max-w-[400px] w-full shadow-2xl animate-in zoom-in-95 duration-200" onclick="event.stopPropagation()">
+            <button id="lightbox-fav-btn" onclick="toggleFavoriteCurrentMedia(); event.stopPropagation();" class="absolute top-4 right-4 z-50 bg-white/90 backdrop-blur-sm w-9 h-9 rounded-full flex items-center justify-center shadow-md border border-gray-100 text-base transition-transform active:scale-90">
+                🤍
+            </button>
+
+            <div id="lightbox-media" class="rounded-sm overflow-hidden" onclick="toggleLightboxZoom()"></div>
+            
+            <div id="lightbox-filter-toolbar" class="flex justify-center gap-1.5 mt-3 border-b border-gray-100 pb-2.5">
+                <button onclick="applyLightboxFilter('normal')" class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-accent text-primary border border-secondary/30">Original</button>
+                <button onclick="applyLightboxFilter('vintage')" class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-gray-100 text-dark/60">Vintage</button>
+                <button onclick="applyLightboxFilter('warm')" class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-gray-100 text-dark/60">Warm</button>
+                <button onclick="applyLightboxFilter('bw')" class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-gray-100 text-dark/60">B&W</button>
+            </div>
+
+            <div id="lightbox-handwritten-caption" class="text-center text-primary font-dancing text-xl pt-2.5 pb-1 select-none pointer-events-none line-clamp-1 opacity-90">
+                Every moment with you is a treasure ✨
+            </div>
+
+            <div class="flex justify-between items-center mt-3 px-1">
+                <div class="flex items-center gap-2">
+                    <button onclick="closeLightbox()" class="text-gray-400 hover:text-primary font-bold text-[10px] uppercase tracking-widest transition-colors">Close</button>
+                    <span class="text-gray-200">|</span>
+                    <button id="slideshow-btn" onclick="toggleSlideshow()" class="text-gray-400 hover:text-primary font-bold text-[10px] uppercase tracking-widest transition-colors flex items-center gap-1">▶ Slideshow</button>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="lightbox-counter" class="text-[10px] font-bold text-dark/40 tracking-wider">0 / 0</span>
+                    <div id="download-anchor"></div>
+                </div>
+            </div>
+        </div>
+
+        <button onclick="navigateLightbox(1); event.stopPropagation();" class="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl transition-all border border-white/10 shadow-lg z-50">
+            ›
+        </button>
+    </div>
+
+    <script>
+        const config = { 
+            counts: { foods: 5, wfriends: 25, yours: 337, videos: 28 }, 
+            folders: [
+                { id: 'us', name: 'Us', sub: 'Together' }, 
+                { id: 'foods', name: 'Foods', sub: 'Dates & Eats' }, 
+                { id: 'yours', name: 'Fav Photo of You', sub: 'Beautiful' }, 
+                { id: 'wfriends', name: 'W/ Friends', sub: 'Memories' }
+            ],
+            usMonths: [
+                { id: 'us_sep_2025', folder: 'SEPTEMBER 2025', name: 'September 2025', count: 18 },
+                { id: 'us_oct_2025', folder: 'OCTOBER 2025', name: 'October 2025', count: 23 },
+                { id: 'us_nov_2025', folder: 'NOVEMBER 2025', name: 'November 2025', count: 37 },
+                { id: 'us_dec_2025', folder: 'DECEMBER 2025', name: 'December 2025', count: 169 },
+                { id: 'us_jan_2026', folder: 'JANUARY 2026', name: 'January 2026', count: 161 },
+                { id: 'us_feb_2026', folder: 'FEBRUARY 2026', name: 'February 2026', count: 94 },
+                { id: 'us_mar_2026', folder: 'MARCH 2026', name: 'March 2026', count: 151 },
+                { id: 'us_apr_2026', folder: 'APRIL 2026', name: 'April 2026', count: 136 },
+                { id: 'us_may_2026', folder: 'MAY 2026', name: 'May 2026', count: 292 },
+                { id: 'us_jun_2026', folder: 'JUNE 2026', name: 'June 2026', count: 95 }
+            ],
+            captions: [
+                "The smile that brightens up my entire universe 💖",
+                "Every single day spent with you is my favorite adventure ✨",
+                "In your arms is my ultimate happy place 🌸",
+                "Captured beautifully, treasured forever in my heart 🥰",
+                "Crazy about you more and more each passing second 🌹",
+                "Grateful for every laugh, every hug, and every memory together 💕",
+                "My favorite story will always be ours 📖",
+                "You make my world infinitely brighter and sweeter 🍯",
+                "Loving you is the absolute easiest thing I've ever done ☀️",
+                "Holding your hand makes everything perfectly complete 🔒"
+            ]
+        };
+
+        // UI State Machine
+        let currentFolder = '';
+        let currentMonthConfig = null; 
+        let currentPage = 1;
+        let activeTab = 'photos';
+        let currentActiveFilter = 'normal';
+        let showingFavoritesOnly = false;
+        let isZoomed = false; // Zoom controller state
+        
+        // Carousel Engine State
+        let activeMediaIndex = 1;
+        let activeMediaTotalCount = 0;
+        let slideshowTimerId = null;
+        let activeMediaList = [];
+
+        const music = document.getElementById('bg-music');
+        const wave = document.getElementById('audio-wave-container');
+        const songBanner = document.getElementById('song-banner');
+        let isMusicPlayingBeforeVideo = false;
+        let hasStarted = false;
+
+        function initDayCounter() {
+            const startDate = new Date("2026-01-09");
+            const today = new Date();
+            const diffTime = Math.abs(today - startDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            document.getElementById('days-count-span').innerText = diffDays;
+        }
+
+        function syncAudioUI() {
+            if (music.paused) {
+                wave.classList.remove('playing');
+                songBanner.classList.add('opacity-0', 'translate-x-2', 'pointer-events-none');
+            } else {
+                wave.classList.add('playing');
+                songBanner.classList.remove('hidden');
+                setTimeout(() => {
+                    songBanner.classList.remove('opacity-0', 'translate-x-2', 'pointer-events-none');
+                }, 100);
+            }
+        }
+
+        document.addEventListener('click', () => {
+            if (!hasStarted) {
+                music.play().then(() => syncAudioUI()).catch(e => console.log("Audio play prevented"));
+                hasStarted = true;
+            }
+        });
+
+        function getFavorites() {
+            return JSON.parse(localStorage.getItem('our_story_favorites')) || [];
+        }
+
+        function updateFavoritesBadge() {
+            const favs = getFavorites();
+            document.getElementById('fav-badge-count').innerText = favs.length;
+            const btn = document.getElementById('favorites-toggle-btn');
+            if (showingFavoritesOnly) {
+                btn.classList.replace('text-gray-400', 'text-primary');
+                btn.classList.add('border-primary/60', 'bg-accent');
+            } else {
+                btn.className = "flex items-center gap-1.5 px-4 py-2 bg-white border border-secondary/40 rounded-full text-xs font-bold text-gray-400 hover:text-primary transition-all shadow-sm whitespace-nowrap";
+            }
+        }
+
+        function toggleFavoritesFilter() {
+            showingFavoritesOnly = !showingFavoritesOnly;
+            currentPage = 1;
+            
+            if (showingFavoritesOnly) {
+                currentFolder = 'favorites';
+                currentMonthConfig = null;
+                document.getElementById('album-select-view').classList.add('hidden');
+                document.getElementById('month-select-view').classList.add('hidden');
+                document.getElementById('grid-spread-view').classList.remove('hidden');
+                document.getElementById('spread-title').innerText = "Our Favorites Collection";
+                document.getElementById('close-notebook-btn').innerHTML = `← Exit Favorites`;
+                renderNotebookPage();
+            } else {
+                closeFolder();
+            }
+            updateFavoritesBadge();
+        }
+
+        function createAlbumCardHTML({ title, subtitle, countLabel, thumbnail, onClickAction, indexLabel }) {
+            return `
+                <div class="flex flex-col items-center w-full transform hover:scale-105 transition-all duration-300">
+                    <div class="book-album-cover w-full flex flex-col justify-between" onclick="${onClickAction}">
+                        <div class="w-full flex flex-col items-center h-[72px] justify-start">
+                            <h3 class="font-dancing text-xl md:text-2xl text-primary mb-0.5 line-clamp-1">${title}</h3>
+                            <p class="text-[8px] uppercase tracking-widest font-bold text-dark/40 line-clamp-1">${subtitle}</p>
+                            <div class="h-px w-8 bg-primary/20 mt-2"></div>
+                        </div>
+                        
+                        <div class="w-full flex-grow flex justify-center items-center my-1.5 min-h-0">
+                            <div class="w-[82%] aspect-square p-1.5 bg-white border border-gray-100 shadow-sm transform rotate-[-1.5deg] overflow-hidden flex items-center justify-center">
+                                <img src="${thumbnail}" class="w-full h-full object-cover rounded-sm blur-[0.5px] scale-105 transition-all duration-500" alt="Cover Thumbnail" onerror="this.src='../US/SEPTEMBER%202025/1.jpg';">
+                            </div>
+                        </div>
+
+                        <div class="w-full text-center pt-1 h-[20px] flex items-center justify-center">
+                            <p class="text-[9px] italic tracking-wide text-dark/40">${countLabel}</p>
+                        </div>
+                    </div>
+                    <div class="gold-plate">${indexLabel}</div>
+                </div>
+            `;
+        }
+
+        function initAlbumView() {
+            document.getElementById('album-select-view').classList.remove('hidden');
+            document.getElementById('month-select-view').classList.add('hidden');
+            document.getElementById('grid-spread-view').classList.add('hidden');
+            document.getElementById('search-filter-container').classList.remove('hidden');
+            showingFavoritesOnly = false;
+            updateFavoritesBadge();
+            renderAlbumsGrid(config.folders);
+        }
+
+        function renderAlbumsGrid(filteredFolders) {
+            document.getElementById('album-select-view').innerHTML = filteredFolders.map((f) => {
+                const index = config.folders.findIndex(orig => orig.id === f.id);
+                const totalMemories = f.id === 'us' 
+                    ? config.usMonths.reduce((sum, m) => sum + m.count, 0) 
+                    : config.counts[f.id];
+
+                const thumbPath = f.id === 'us' ? `../US/${config.usMonths[0].folder}/1.jpg` : `../${f.id.toUpperCase()}/1.jpg`;
+
+                return createAlbumCardHTML({
+                    title: f.name,
+                    subtitle: f.sub,
+                    countLabel: `${totalMemories} Memories`,
+                    thumbnail: thumbPath,
+                    onClickAction: `openFolder('${f.id}')`,
+                    indexLabel: `Volume ${index + 1}`
+                });
+            }).join('');
+        }
+
+        function openFolder(id) {
+            document.getElementById('gallery-search-input').value = '';
+            if (id === 'us') {
+                document.getElementById('album-select-view').classList.add('hidden');
+                document.getElementById('month-select-view').classList.remove('hidden');
+                initMonthView();
+                return;
+            }
+
+            currentFolder = id;
+            currentMonthConfig = null;
+            currentPage = 1;
+            document.getElementById('album-select-view').classList.add('hidden');
+            document.getElementById('grid-spread-view').classList.remove('hidden');
+            document.getElementById('spread-title').innerText = config.folders.find(f => f.id === id).name;
+            document.getElementById('close-notebook-btn').innerHTML = `← Close Volume`;
+            renderNotebookPage();
+        }
+
+        function initMonthView() {
+            renderMonthsGrid(config.usMonths);
+        }
+
+        function renderMonthsGrid(filteredMonths) {
+            const grid = document.getElementById('month-links-grid');
+            grid.innerHTML = filteredMonths.map((m) => {
+                const index = config.usMonths.findIndex(orig => orig.id === m.id);
+                return createAlbumCardHTML({
+                    title: m.name,
+                    subtitle: "Chapter Timeline",
+                    countLabel: `${m.count} Photos`,
+                    thumbnail: `../US/${m.folder}/1.jpg`,
+                    onClickAction: `openMonth('${m.id}')`,
+                    indexLabel: `Chapter ${index + 1}`
+                });
+            }).join('');
+        }
+
+        function openMonth(monthId) {
+            const m = config.usMonths.find(month => month.id === monthId);
+            if (!m) return;
+
+            currentFolder = 'us';
+            currentMonthConfig = m;
+            currentPage = 1;
+            
+            document.getElementById('gallery-search-input').value = '';
+            document.getElementById('month-select-view').classList.add('hidden');
+            document.getElementById('grid-spread-view').classList.remove('hidden');
+            document.getElementById('spread-title').innerText = `${m.name}`;
+            document.getElementById('close-notebook-btn').innerHTML = `← Chapters`;
+            renderNotebookPage();
+        }
+
+        function backToAlbums() {
+            currentFolder = '';
+            currentMonthConfig = null;
+            document.getElementById('gallery-search-input').value = '';
+            document.getElementById('month-select-view').classList.add('hidden');
+            initAlbumView();
+        }
+
+        function closeFolder() {
+            document.getElementById('gallery-search-input').value = '';
+            showingFavoritesOnly = false;
+            updateFavoritesBadge();
+            if (currentFolder === 'us' && currentMonthConfig) {
+                currentMonthConfig = null;
+                document.getElementById('grid-spread-view').classList.add('hidden');
+                document.getElementById('month-select-view').classList.remove('hidden');
+                initMonthView();
+            } else {
+                currentFolder = '';
+                currentMonthConfig = null;
+                document.getElementById('grid-spread-view').classList.add('hidden');
+                document.getElementById('month-select-view').classList.add('hidden');
+                initAlbumView();
+            }
+        }
+
+        function renderNotebookPage() {
+            if (!currentFolder) return;
+            const grid = document.getElementById('photo-grid');
+            const dynamicPageSize = window.innerWidth <= 640 ? 6 : 9;
+            
+            activeMediaList = [];
+
+            if (currentFolder === 'favorites') {
+                activeMediaList = getFavorites();
+            } else {
+                const total = currentMonthConfig ? currentMonthConfig.count : config.counts[currentFolder];
+                let prefix = currentMonthConfig ? `US/${currentMonthConfig.folder}` : (currentFolder === 'wfriends' ? 'WFRIENDS' : currentFolder.toUpperCase());
+                for (let i = 1; i <= total; i++) {
+                    activeMediaList.push(`../${prefix}/${i}.jpg`);
+                }
+            }
+
+            activeMediaTotalCount = activeMediaList.length;
+            
+            // Set Stats Counter Badge Value
+            document.getElementById('items-stat-count').innerText = `${activeMediaTotalCount} Memories`;
+            
+            // Guard state for paging context sizes
+            const maxPage = Math.ceil(activeMediaTotalCount / dynamicPageSize);
+            if (currentPage > maxPage && maxPage > 0) {
+                currentPage = maxPage;
+            }
+
+            if (activeMediaTotalCount === 0) {
+                grid.innerHTML = `<div class="col-span-3 text-center py-20 italic text-dark/30 text-sm">No items in this collection folder yet.</div>`;
+                document.getElementById('page-num').innerText = `Page 0 of 0`;
+                document.getElementById('prev-page').disabled = true;
+                document.getElementById('next-page').disabled = true;
+                return;
+            }
+
+            const start = (currentPage - 1) * dynamicPageSize;
+            const end = Math.min(currentPage * dynamicPageSize, activeMediaTotalCount);
+            
+            let html = '';
+            for(let i = start; i < end; i++) {
+                const rotation = (Math.random() * 4 - 2).toFixed(1);
+                const tapeRot = (Math.random() * 10 - 5).toFixed(1);
+                const memoryNumber = i + 1;
+                
+                html += `
+                    <div class="polaroid-frame bg-white transition-all duration-300 transform hover:-translate-y-2 animate-in fade-in zoom-in-95 duration-300" style="transform: rotate(${rotation}deg); --tape-rot: ${tapeRot}deg;" onclick="openLightboxFromIndex(${memoryNumber})">
+                        <img src="${activeMediaList[i]}" loading="lazy" class="polaroid-content filter-${currentActiveFilter}" alt="Memory Image" onerror="this.src='../US/SEPTEMBER%202025/1.jpg';">
+                        <div class="absolute bottom-1.5 left-0 right-0 text-center font-dancing text-xs text-dark/40 select-none">✨ Memory #${memoryNumber}</div>
+                    </div>`;
+            }
+            
+            grid.innerHTML = html;
+            document.getElementById('page-num').innerText = `Page ${currentPage} of ${maxPage}`;
+            document.getElementById('prev-page').disabled = currentPage === 1;
+            document.getElementById('next-page').disabled = end >= activeMediaTotalCount;
+        }
+
+        function handleSearchFilter(query) {
+            const cleanQuery = query.toLowerCase().trim();
+            const isMonthViewActive = !document.getElementById('month-select-view').classList.contains('hidden');
+            
+            if (isMonthViewActive) {
+                const filteredMonths = config.usMonths.filter(m => m.name.toLowerCase().includes(cleanQuery));
+                renderMonthsGrid(filteredMonths);
+            } else {
+                const filteredFolders = config.folders.filter(f => f.name.toLowerCase().includes(cleanQuery) || f.sub.toLowerCase().includes(cleanQuery));
+                renderAlbumsGrid(filteredFolders);
+            }
+        }
+
+        // Premium feature: Handles changing the visual tone of the album interface globally
+        function handleGlobalFilterChange(filterStyle) {
+            currentActiveFilter = filterStyle;
+            if (currentFolder) {
+                renderNotebookPage();
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            if (currentFolder) renderNotebookPage();
+        });
+
+        function changePage(step) {
+            currentPage += step;
+            renderNotebookPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchTab(name) {
+            activeTab = name;
+            showingFavoritesOnly = false;
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+            document.getElementById(`${name}-tab`).classList.remove('hidden');
+            
+            document.getElementById('month-select-view').classList.add('hidden');
+            document.getElementById('gallery-search-input').value = '';
+            currentMonthConfig = null;
+            currentFolder = '';
+            
+            const activeClasses = 'font-bold text-primary border-b-2 border-primary uppercase text-[10px] md:text-xs tracking-widest py-2 transition-all';
+            const inactiveClasses = 'font-bold text-gray-400 border-b-2 border-transparent hover:text-primary hover:border-primary transition-all uppercase text-[10px] md:text-xs tracking-widest py-2';
+
+            document.getElementById('nav-photos').className = name === 'photos' ? activeClasses : inactiveClasses;
+            document.getElementById('nav-videos').className = name === 'videos' ? activeClasses : inactiveClasses;
+
+            if(name === 'videos') {
+                document.getElementById('search-filter-container').classList.add('hidden');
+                activeMediaTotalCount = config.counts.videos;
+                activeMediaList = [];
+                for(let i = 1; i <= config.counts.videos; i++) {
+                    activeMediaList.push(`../VIDEOS/${i}.mp4`);
+                }
+                loadVideos(); 
+            } else {
+                initAlbumView();
+            }
+        }
+
+        function loadVideos() {
+            const grid = document.getElementById('main-video-grid');
+            grid.innerHTML = activeMediaList.map((src, idx) => {
+                const tapeRot = (Math.random() * 10 - 5).toFixed(1);
+                const videoNumber = idx + 1;
+                return `
+                <div class="polaroid-frame bg-white transform hover:scale-105 transition-all duration-300" style="--tape-rot: ${tapeRot}deg;" onclick="openLightboxFromIndex(${videoNumber})">
+                    <video src="${src}" muted loop autoplay playsinline class="polaroid-content"></video>
+                    <div class="absolute bottom-1.5 left-0 right-0 text-center font-dancing text-xs text-dark/40 select-none">🎥 Tape #${videoNumber}</div>
+                </div>
+            `}).join('');
+        }
+
+        function openLightboxFromIndex(index) {
+            activeMediaIndex = index;
+            let src = activeMediaList[index - 1];
+            isZoomed = false; // Reset zoom state when media loads
+            
+            if (activeTab === 'videos') {
+                document.getElementById('lightbox-filter-toolbar').classList.add('hidden');
+                document.getElementById('lightbox-fav-btn').classList.add('hidden');
+                document.getElementById('lightbox-handwritten-caption').classList.add('hidden');
+            } else {
+                document.getElementById('lightbox-filter-toolbar').classList.remove('hidden');
+                document.getElementById('lightbox-fav-btn').classList.remove('hidden');
+                document.getElementById('lightbox-handwritten-caption').classList.remove('hidden');
+                
+                // Display a deterministic random romantic quote label below the Polaroid
+                const quoteIndex = (index + src.length) % config.captions.length;
+                document.getElementById('lightbox-handwritten-caption').innerText = config.captions[quoteIndex];
+                
+                // Realtime Favorite Engine State Checking
+                const favs = getFavorites();
+                const heartBtn = document.getElementById('lightbox-fav-btn');
+                if (favs.includes(src)) {
+                    heartBtn.innerText = "❤️";
+                } else {
+                    heartBtn.innerText = "🤍";
+                }
+            }
+            renderLightboxMedia(src);
+        }
+
+        function toggleFavoriteCurrentMedia() {
+            const src = activeMediaList[activeMediaIndex - 1];
+            let favs = getFavorites();
+            const heartBtn = document.getElementById('lightbox-fav-btn');
+
+            if (favs.includes(src)) {
+                favs = favs.filter(item => item !== src);
+                heartBtn.innerText = "🤍";
+            } else {
+                favs.push(src);
+                heartBtn.innerText = "❤️";
+            }
+
+            localStorage.setItem('our_story_favorites', JSON.stringify(favs));
+            updateFavoritesBadge();
+            if (currentFolder === 'favorites') {
+                renderNotebookPage();
+            }
+        }
+
+        function renderLightboxMedia(src) {
+            document.getElementById('lightbox').classList.replace('hidden', 'flex');
+            const mediaBox = document.getElementById('lightbox-media');
+            document.getElementById('lightbox-counter').innerText = `${activeMediaIndex} / ${activeMediaTotalCount}`;
+            
+            if (src.endsWith('.mp4')) {
+                if (!slideshowTimerId) { 
+                    isMusicPlayingBeforeVideo = !music.paused; 
+                    music.pause();
+                    syncAudioUI();
+                }
+                mediaBox.className = "rounded-sm w-full";
+                mediaBox.innerHTML = `<video src="${src}" controls autoplay loop class="w-full h-full max-h-[65vh]"></video>`;
+            } else {
+                mediaBox.className = "rounded-sm w-full zoom-enabled overflow-hidden flex items-center justify-center";
+                mediaBox.innerHTML = `<img id="lightbox-target-img" src="${src}" class="w-full h-full transition-all duration-300 transform scale-100 filter-${currentActiveFilter}" alt="Memory View" onerror="this.src='../US/SEPTEMBER%202025/1.jpg';">`;
+                updateFilterToolbarUI();
+            }
+            
+            document.getElementById('download-anchor').innerHTML = `
+                <a href="${src}" download class="bg-gray-900 text-white px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider hover:bg-primary transition-colors">Download</a>
+            `;
+        }
+
+        // Feature: Interactive Polaroid clicking toggles advanced frame layout magnification zoom
+        function toggleLightboxZoom() {
+            const img = document.getElementById('lightbox-target-img');
+            if (!img) return;
+            
+            isZoomed = !isZoomed;
+            if (isZoomed) {
+                img.classList.replace('scale-100', 'scale-150');
+                img.style.cursor = 'zoom-out';
+            } else {
+                img.classList.replace('scale-150', 'scale-100');
+                img.style.cursor = 'zoom-in';
+            }
+        }
+
+        function applyLightboxFilter(filterStyle) {
+            currentActiveFilter = filterStyle;
+            const img = document.getElementById('lightbox-target-img');
+            if (img) {
+                img.className = `w-full h-full transition-all duration-300 transform ${isZoomed ? 'scale-150' : 'scale-100'} filter-${filterStyle}`;
+            }
+            updateFilterToolbarUI();
+            
+            // Sync with global dropdown selector option status text values safely
+            const selectTone = document.getElementById('global-tone-filter');
+            if (selectTone) selectTone.value = filterStyle;
+            
+            if (currentFolder) renderNotebookPage();
+        }
+
+        function updateFilterToolbarUI() {
+            const buttons = document.querySelectorAll('#lightbox-filter-toolbar button');
+            const filterMap = ['normal', 'vintage', 'warm', 'bw'];
+            buttons.forEach((btn, idx) => {
+                if (filterMap[idx] === currentActiveFilter) {
+                    btn.className = "text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-accent text-primary border border-secondary/30";
+                } else {
+                    btn.className = "text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-gray-100 text-dark/60";
+                }
+            });
+        }
+
+        function navigateLightbox(direction) {
+            activeMediaIndex += direction;
+            if (activeMediaIndex > activeMediaTotalCount) activeMediaIndex = 1;
+            if (activeMediaIndex < 1) activeMediaIndex = activeMediaTotalCount;
+            openLightboxFromIndex(activeMediaIndex);
+        }
+
+        function toggleSlideshow() {
+            const btn = document.getElementById('slideshow-btn');
+            if (slideshowTimerId) {
+                stopSlideshow();
+            } else {
+                btn.innerText = "⏸ Pause";
+                btn.classList.add('text-primary');
+                slideshowTimerId = setInterval(() => {
+                    navigateLightbox(1);
+                }, 3000);
+            }
+        }
+
+        function stopSlideshow() {
+            const btn = document.getElementById('slideshow-btn');
+            if (slideshowTimerId) {
+                clearInterval(slideshowTimerId);
+                slideshowTimerId = null;
+            }
+            if (btn) {
+                btn.innerText = "▶ Slideshow";
+                btn.classList.remove('text-primary');
+            }
+        }
+
+        function closeLightbox() { 
+            stopSlideshow();
+            document.getElementById('lightbox').classList.replace('flex', 'hidden'); 
+            if (isMusicPlayingBeforeVideo) {
+                music.play().then(() => syncAudioUI()).catch(e => console.log("Audio resume error"));
+                isMusicPlayingBeforeVideo = false;
+            }
+        }
+        
+        function toggleMusic() { 
+            if (music.paused) {
+                music.play().then(() => syncAudioUI()).catch(e => console.log("Audio execution blocked"));
+                hasStarted = true;
+            } else {
+                music.pause();
+            }
+            syncAudioUI();
+        }
+
+        // Scroll Engine Window Logic
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Global Keyboard Shortcuts
+        document.addEventListener('keydown', (e) => {
+            const lightbox = document.getElementById('lightbox');
+            const isLightboxOpen = !lightbox.classList.contains('hidden');
+            
+            if (isLightboxOpen) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowRight') navigateLightbox(1);
+                if (e.key === 'ArrowLeft') navigateLightbox(-1);
+                if (e.key === ' ') { // Spacebar interaction toggles the carousel slideshow state
+                    e.preventDefault();
+                    toggleSlideshow();
+                }
+            } else {
+                if (e.key === ' ') { // Spacebar outside lightbox toggles bg music
+                    e.preventDefault();
+                    toggleMusic();
+                }
+            }
+        });
+
+        window.addEventListener('scroll', () => {
+            if (!hasStarted) {
+                music.play().then(() => syncAudioUI()).catch(e => console.log("Audio initialization delayed"));
+                hasStarted = true;
+            }
+            
+            // Dynamic Scroll Tracking Math
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            
+            const progress = document.getElementById("scroll-progress");
+            if (progress) progress.style.width = scrolled + "%";
+            
+            // Handle Back to Top button visibility transition engine
+            const btt = document.getElementById('back-to-top');
+            if (winScroll > 400) {
+                btt.classList.add('visible');
+            } else {
+                btt.classList.remove('visible');
+            }
+        });
+        
+        // High-Performance Ambient Heart Floating Ecosystem
+        setInterval(() => {
+            const container = document.getElementById('heart-bg');
+            if (!container || document.querySelectorAll('.heart').length > 12) return; 
+            const h = document.createElement('div'); 
+            h.className = 'heart font-sans'; 
+            h.innerHTML = ['❤️', '💖', '🌸', '✨'][Math.floor(Math.random() * 4)];
+            h.style.left = Math.random() * 100 + "vw"; 
+            h.style.fontSize = Math.random() * 12 + 14 + "px";
+            h.style.animationDuration = (Math.random() * 4 + 6) + "s";
+            container.appendChild(h); 
+            setTimeout(() => h.remove(), 10000);
+        }, 1000);
+
+        window.onload = () => {
+            initDayCounter();
+            updateFavoritesBadge();
+            const urlParams = new URLSearchParams(window.location.search);
+            const initialTab = urlParams.get('tab') || 'photos';
+            switchTab(initialTab);
+            
+            setTimeout(() => {
+                const ft = document.getElementById('final-text');
+                if(ft) ft.classList.replace('opacity-0', 'opacity-100');
+            }, 5500);
+        };
+
+        // Harmonized Session Checking logic matching relative directory structures perfectly
+        if (!localStorage.getItem('user_session')) {
+            window.location.replace('../login.html');
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('user_session');
+            window.location.replace('../login.html');
+        }
+    </script>
+</body>
+</html>
