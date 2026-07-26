@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" class="auth-pending">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#d94178">
+  <title>Our Story | Gallery</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase-shared.js"></script>
+</head>
+<body>
+  <nav class="site-navbar" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="Our Story home">
+        <span class="brand-mark">O</span>
+        <span class="brand-copy">
+          <span class="brand-title">Our Story</span>
+          <span class="brand-subtitle">A private keepsake</span>
+        </span>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">Story</a>
+        <a class="nav-link is-active" href="gallery.html">Gallery</a>
+        <button id="nav-music-button" class="nav-link" type="button">Music</button>
+        <button id="logout-button" class="nav-link" type="button">Log out</button>
+      </div>
+
+      <div id="firebase-status" class="sync-pill" aria-live="polite">
+        <span class="sync-dot" data-sync-dot data-state="idle"></span>
+        <span data-sync-label>Checking sync…</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <div class="container">
+      <header class="gallery-header surface">
+        <div>
+          <p class="eyebrow">Our visual archive</p>
+          <h1 class="gallery-title">Memories, kept beautifully.</h1>
+        </div>
+
+        <div class="gallery-controls">
+          <div class="tabs" role="tablist" aria-label="Gallery type">
+            <button id="photos-tab-button" class="tab-button is-active" type="button" role="tab" aria-selected="true">Photos</button>
+            <button id="videos-tab-button" class="tab-button" type="button" role="tab" aria-selected="false">Videos</button>
+          </div>
+          <button id="favorites-button" class="button button-secondary button-small" type="button">
+            ♡ Favorites <span id="favorites-count">0</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="section surface" aria-labelledby="gallery-view-title">
+        <div class="section-head">
+          <div>
+            <h2 id="gallery-view-title" class="section-title">Albums</h2>
+            <p id="gallery-view-copy" class="section-copy">Choose a collection to open.</p>
+          </div>
+
+          <div class="toolbar">
+            <label id="gallery-search-wrap" class="search-field" aria-label="Search gallery">
+              <input id="gallery-search" class="field" type="search" placeholder="Search albums">
+            </label>
+            <select id="tone-filter" class="select" aria-label="Photo tone">
+              <option value="normal">Natural</option>
+              <option value="vintage">Vintage</option>
+              <option value="warm">Warm</option>
+              <option value="mono">Black & white</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="folder-toolbar" class="folder-head hidden">
+          <button id="back-button" class="button button-secondary button-small" type="button">← Back</button>
+          <span id="item-count" class="badge">0 memories</span>
+        </div>
+
+        <div id="album-grid" class="album-grid"></div>
+        <div id="media-grid" class="media-grid hidden"></div>
+
+        <div id="gallery-pagination" class="pagination hidden">
+          <button id="gallery-prev" class="button button-secondary button-small" type="button">Previous</button>
+          <span id="gallery-page-info" class="page-info">Page 1 of 1</span>
+          <button id="gallery-next" class="button button-secondary button-small" type="button">Next</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="audio-control" aria-label="Background music controls">
+    <button id="music-button" class="button button-primary icon-button" type="button" aria-label="Play background music">▶</button>
+    <span style="padding-right:.5rem;color:var(--rose-900);font-size:.62rem;font-weight:700">Spring Snow</span>
+  </div>
+  <audio id="background-music" src="MUSIC/[선재 업고 튀어 (Lovely Runner) OST Part 8] 10CM - 봄눈 (Spring Snow) MV.mp3" loop preload="none"></audio>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <div id="gallery-lightbox" class="modal" role="dialog" aria-modal="true" aria-label="Memory viewer">
+    <section class="modal-panel lightbox-panel">
+      <div id="gallery-lightbox-stage" class="lightbox-stage">
+        <button id="lightbox-prev" class="lightbox-nav prev" type="button" aria-label="Previous memory">‹</button>
+        <div id="lightbox-media" class="lightbox-media"></div>
+        <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="Next memory">›</button>
+      </div>
+
+      <div class="lightbox-toolbar">
+        <div>
+          <strong id="lightbox-counter" style="font-size:.72rem">1 / 1</strong>
+          <span id="lightbox-caption" style="display:block;margin-top:.15rem;color:rgba(255,255,255,.62);font-family:'Cormorant Garamond',serif;font-size:.95rem"></span>
+        </div>
+
+        <div class="lightbox-tools">
+          <button id="lightbox-favorite" class="lightbox-button" type="button">♡ Favorite</button>
+          <button id="lightbox-zoom" class="lightbox-button" type="button">Zoom</button>
+          <button id="lightbox-slideshow" class="lightbox-button" type="button">Slideshow</button>
+          <a id="lightbox-download" class="lightbox-button" href="#" download>Download</a>
+          <button class="lightbox-button" type="button" data-close-modal="gallery-lightbox">Close</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    "use strict";
+
+    const GALLERY = {
+      albums: [
+        { id: "us", title: "Us", subtitle: "Our monthly chapters", count: 1176, thumbnail: "US/SEPTEMBER 2025/1.jpg" },
+        { id: "foods", title: "Foods", subtitle: "Dates and favorite meals", count: 5, thumbnail: "FOODS/1.jpg" },
+        { id: "yours", title: "Favorite photos of you", subtitle: "The way I see you", count: 337, thumbnail: "YOURS/1.jpg" },
+        { id: "wfriends", title: "With friends", subtitle: "Shared days and good company", count: 25, thumbnail: "WFRIENDS/1.jpg" }
+      ],
+      usMonths: [
+        { id: "us_sep_2025", folder: "SEPTEMBER 2025", title: "September 2025", count: 18 },
+        { id: "us_oct_2025", folder: "OCTOBER 2025", title: "October 2025", count: 23 },
+        { id: "us_nov_2025", folder: "NOVEMBER 2025", title: "November 2025", count: 37 },
+        { id: "us_dec_2025", folder: "DECEMBER 2025", title: "December 2025", count: 169 },
+        { id: "us_jan_2026", folder: "JANUARY 2026", title: "January 2026", count: 161 },
+        { id: "us_feb_2026", folder: "FEBRUARY 2026", title: "February 2026", count: 94 },
+        { id: "us_mar_2026", folder: "MARCH 2026", title: "March 2026", count: 151 },
+        { id: "us_apr_2026", folder: "APRIL 2026", title: "April 2026", count: 136 },
+        { id: "us_may_2026", folder: "MAY 2026", title: "May 2026", count: 292 },
+        { id: "us_jun_2026", folder: "JUNE 2026", title: "June 2026", count: 95 }
+      ],
+      counts: { foods: 5, yours: 337, wfriends: 25, videos: 28 },
+      captions: [
+        "A little moment, kept forever.",
+        "My favorite view will always include you.",
+        "Proof that ordinary days can be beautiful.",
+        "One more page in our favorite story.",
+        "The kind of memory that still feels warm.",
+        "A photograph of a day I never want to forget.",
+        "Some moments become home.",
+        "Still one of my favorite versions of us."
+      ]
+    };
+
+    const state = {
+      mode: "albums",
+      currentAlbum: null,
+      currentMonth: null,
+      items: [],
+      page: 1,
+      search: "",
+      tone: "normal",
+      favorites: [],
+      lightboxIndex: 0,
+      slideshowId: null,
+      musicWasPlaying: false,
+      started: false
+    };
+
+    const music = document.getElementById("background-music");
+
+    function byId(id) {
+      return document.getElementById(id);
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[character]);
+    }
+
+    function sanitizeMediaSource(value) {
+      return window.LibraryRealtime?.sanitizeMediaSource?.(value) ||
+        String(value || "").trim().replace(/^(?:javascript|vbscript):/i, "");
+    }
+
+    function showToast(message, type = "") {
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`.trim();
+      toast.textContent = message;
+      byId("toast-region").appendChild(toast);
+      setTimeout(() => toast.remove(), 3200);
+    }
+
+    function openModal(id, focusSelector) {
+      const modal = byId(id);
+      modal.classList.add("is-open");
+      document.body.classList.add("modal-open");
+      setTimeout(() => modal.querySelector(focusSelector || "button")?.focus(), 0);
+    }
+
+    function closeModal(id) {
+      const modal = byId(id);
+      modal.classList.remove("is-open");
+      if (!document.querySelector(".modal.is-open")) document.body.classList.remove("modal-open");
+      if (id === "gallery-lightbox") stopSlideshow();
+      const video = byId("lightbox-media").querySelector("video");
+      if (video) {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+      }
+      if (state.musicWasPlaying) {
+        music.play().catch(() => {});
+        state.musicWasPlaying = false;
+      }
+    }
+
+    function loadLegacyFavorites() {
+      try {
+        const value = JSON.parse(localStorage.getItem("our_story_favorites") || "[]");
+        return Array.isArray(value) ? value.map(sanitizeMediaSource).filter(Boolean) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function updateFavoriteCount() {
+      byId("favorites-count").textContent = state.favorites.length;
+    }
+
+    function setHeader(title, copy) {
+      byId("gallery-view-title").textContent = title;
+      byId("gallery-view-copy").textContent = copy;
+    }
+
+    function updateTabUrl(tab) {
+      try {
+        const nextUrl = new URL(location.href);
+        nextUrl.searchParams.set("tab", tab);
+        history.replaceState({}, "", nextUrl.href);
+      } catch (error) {
+        console.debug("The gallery URL could not be updated in this preview environment.", error);
+      }
+    }
+
+    function updateTabs(tab) {
+      const photos = tab === "photos";
+      byId("photos-tab-button").classList.toggle("is-active", photos);
+      byId("videos-tab-button").classList.toggle("is-active", !photos);
+      byId("photos-tab-button").setAttribute("aria-selected", String(photos));
+      byId("videos-tab-button").setAttribute("aria-selected", String(!photos));
+    }
+
+    function pageSize() {
+      if (innerWidth <= 430) return 8;
+      if (innerWidth <= 720) return 12;
+      if (innerWidth <= 960) return 12;
+      return 16;
+    }
+
+    function createPhotoList(prefix, count) {
+      return Array.from({ length: count }, (_, index) => `${prefix}/${index + 1}.jpg`);
+    }
+
+    function createVideoList() {
+      return Array.from({ length: GALLERY.counts.videos }, (_, index) => `VIDEOS/${index + 1}.mp4`);
+    }
+
+    function renderAlbums(items = GALLERY.albums) {
+      state.mode = "albums";
+      state.currentAlbum = null;
+      state.currentMonth = null;
+      state.page = 1;
+      state.items = [];
+      setHeader("Albums", "Choose a collection to open.");
+      updateTabs("photos");
+      byId("gallery-search-wrap").classList.remove("hidden");
+      byId("folder-toolbar").classList.add("hidden");
+      byId("media-grid").classList.add("hidden");
+      byId("gallery-pagination").classList.add("hidden");
+      byId("album-grid").classList.remove("hidden");
+
+      const query = state.search.toLowerCase();
+      const filtered = items.filter((album) =>
+        [album.title, album.subtitle].some((value) => value.toLowerCase().includes(query))
+      );
+
+      byId("album-grid").innerHTML = filtered.length ? filtered.map((album) => `
+        <button class="album-card" type="button" data-album-id="${album.id}">
+          <span class="album-cover">
+            <img src="${escapeHtml(album.thumbnail)}" alt="${escapeHtml(album.title)} album cover" loading="lazy">
+          </span>
+          <span class="album-body">
+            <span class="album-kicker">${escapeHtml(album.subtitle)}</span>
+            <span class="album-title">${escapeHtml(album.title)}</span>
+            <span class="album-count">${album.count.toLocaleString()} memories</span>
+          </span>
+        </button>
+      `).join("") : `<div class="empty-state">No albums match your search.</div>`;
+
+      attachMediaErrorHandlers(byId("album-grid"));
+    }
+
+    function renderMonths() {
+      state.mode = "months";
+      state.page = 1;
+      setHeader("Us, month by month", "Open a chapter from our shared timeline.");
+      byId("gallery-search-wrap").classList.remove("hidden");
+      byId("folder-toolbar").classList.remove("hidden");
+      byId("item-count").textContent = `${GALLERY.albums[0].count.toLocaleString()} photos`;
+      byId("media-grid").classList.add("hidden");
+      byId("gallery-pagination").classList.add("hidden");
+      byId("album-grid").classList.remove("hidden");
+
+      const query = state.search.toLowerCase();
+      const months = GALLERY.usMonths.filter((month) => month.title.toLowerCase().includes(query));
+      byId("album-grid").innerHTML = months.length ? months.map((month) => `
+        <button class="album-card" type="button" data-month-id="${month.id}">
+          <span class="album-cover">
+            <img src="US/${escapeHtml(month.folder)}/1.jpg" alt="${escapeHtml(month.title)} cover" loading="lazy">
+          </span>
+          <span class="album-body">
+            <span class="album-kicker">Monthly chapter</span>
+            <span class="album-title">${escapeHtml(month.title)}</span>
+            <span class="album-count">${month.count.toLocaleString()} photos</span>
+          </span>
+        </button>
+      `).join("") : `<div class="empty-state">No monthly chapters match your search.</div>`;
+
+      attachMediaErrorHandlers(byId("album-grid"));
+    }
+
+    function openAlbum(id) {
+      const album = GALLERY.albums.find((item) => item.id === id);
+      if (!album) return;
+      state.currentAlbum = album;
+      state.search = "";
+      byId("gallery-search").value = "";
+
+      if (id === "us") {
+        renderMonths();
+        return;
+      }
+
+      const prefix = id === "wfriends" ? "WFRIENDS" : id.toUpperCase();
+      openMediaCollection(
+        album.title,
+        `${album.subtitle}.`,
+        createPhotoList(prefix, GALLERY.counts[id]),
+        "album"
+      );
+    }
+
+    function openMonth(id) {
+      const month = GALLERY.usMonths.find((item) => item.id === id);
+      if (!month) return;
+      state.currentMonth = month;
+      openMediaCollection(
+        month.title,
+        "A monthly chapter from our collection.",
+        createPhotoList(`US/${month.folder}`, month.count),
+        "month"
+      );
+    }
+
+    function openMediaCollection(title, copy, items, sourceMode) {
+      state.mode = sourceMode === "favorites" ? "favorites" : "media";
+      state.items = items;
+      state.page = 1;
+      setHeader(title, copy);
+      byId("gallery-search-wrap").classList.add("hidden");
+      byId("album-grid").classList.add("hidden");
+      byId("media-grid").classList.remove("hidden");
+      byId("folder-toolbar").classList.remove("hidden");
+      byId("item-count").textContent = `${items.length.toLocaleString()} ${items.length === 1 ? "memory" : "memories"}`;
+      renderMediaPage();
+    }
+
+    function renderFavorites() {
+      updateTabs("photos");
+      state.currentAlbum = null;
+      state.currentMonth = null;
+      openMediaCollection(
+        "Favorites",
+        "The moments you chose to keep closest.",
+        [...state.favorites],
+        "favorites"
+      );
+    }
+
+    function renderVideos() {
+      updateTabs("videos");
+      state.currentAlbum = null;
+      state.currentMonth = null;
+      state.mode = "videos";
+      state.items = createVideoList();
+      state.page = 1;
+      setHeader("Videos", "Moving memories from our story.");
+      byId("gallery-search-wrap").classList.add("hidden");
+      byId("album-grid").classList.add("hidden");
+      byId("media-grid").classList.remove("hidden");
+      byId("folder-toolbar").classList.add("hidden");
+      byId("item-count").textContent = `${state.items.length} videos`;
+      updateTabUrl("videos");
+      renderMediaPage();
+    }
+
+    function renderMediaPage() {
+      const size = pageSize();
+      const pages = Math.max(1, Math.ceil(state.items.length / size));
+      state.page = Math.min(Math.max(1, state.page), pages);
+      const start = (state.page - 1) * size;
+      const visible = state.items.slice(start, start + size);
+      const isVideo = state.mode === "videos";
+
+      byId("media-grid").innerHTML = visible.length ? visible.map((source, index) => {
+        const absoluteIndex = start + index;
+        return `
+          <button class="media-card" type="button" data-media-index="${absoluteIndex}" aria-label="Open ${isVideo ? "video" : "photo"} ${absoluteIndex + 1}">
+            ${isVideo
+              ? `<video src="${escapeHtml(source)}" muted playsinline preload="metadata" class="tone-${state.tone}"></video><span class="video-play-badge">▶</span>`
+              : `<img src="${escapeHtml(source)}" alt="Memory ${absoluteIndex + 1}" loading="lazy" class="tone-${state.tone}">`
+            }
+            <span class="media-number">${isVideo ? "Video" : "Photo"} ${absoluteIndex + 1}</span>
+            <span class="media-fallback">Media file not found<br>${escapeHtml(source)}</span>
+          </button>
+        `;
+      }).join("") : `<div class="empty-state">No memories are available in this collection yet.</div>`;
+
+      byId("gallery-pagination").classList.toggle("hidden", state.items.length <= size);
+      byId("gallery-page-info").textContent = `Page ${state.page} of ${pages}`;
+      byId("gallery-prev").disabled = state.page <= 1;
+      byId("gallery-next").disabled = state.page >= pages;
+      attachMediaErrorHandlers(byId("media-grid"));
+    }
+
+    function attachMediaErrorHandlers(root) {
+      root.querySelectorAll("img, video").forEach((media) => {
+        media.addEventListener("error", () => {
+          media.closest(".media-card, .album-card")?.classList.add("is-missing");
+        }, { once: true });
+      });
+    }
+
+    function goBack() {
+      state.search = "";
+      byId("gallery-search").value = "";
+
+      if (state.mode === "months") {
+        renderAlbums();
+        return;
+      }
+      if (state.mode === "media" && state.currentMonth) {
+        renderMonths();
+        return;
+      }
+      if (state.mode === "media") {
+        renderAlbums();
+        return;
+      }
+      if (state.mode === "favorites") {
+        renderAlbums();
+      }
+    }
+
+    function renderLightbox() {
+      const source = state.items[state.lightboxIndex];
+      const isVideo = /\.mp4(?:$|[?#])/i.test(source);
+      const mediaBox = byId("lightbox-media");
+      byId("lightbox-counter").textContent = `${state.lightboxIndex + 1} / ${state.items.length}`;
+      byId("lightbox-caption").textContent = isVideo
+        ? "A moving memory from our story."
+        : GALLERY.captions[(state.lightboxIndex + source.length) % GALLERY.captions.length];
+      byId("lightbox-download").href = source;
+      byId("lightbox-zoom").textContent = "Zoom";
+
+      if (isVideo) {
+        state.musicWasPlaying = !music.paused;
+        music.pause();
+        syncMusicButtons();
+        mediaBox.innerHTML = `<video class="lightbox-media-item" src="${escapeHtml(source)}" controls autoplay playsinline></video>`;
+        byId("lightbox-favorite").classList.add("hidden");
+        byId("lightbox-zoom").classList.add("hidden");
+      } else {
+        mediaBox.innerHTML = `<img id="lightbox-image" class="lightbox-media-item tone-${state.tone}" src="${escapeHtml(source)}" alt="Memory">`;
+        byId("lightbox-favorite").classList.remove("hidden");
+        byId("lightbox-zoom").classList.remove("hidden");
+        updateLightboxFavorite();
+      }
+
+      const multiple = state.items.length > 1;
+      byId("lightbox-prev").classList.toggle("hidden", !multiple);
+      byId("lightbox-next").classList.toggle("hidden", !multiple);
+    }
+
+    function openLightbox(index) {
+      if (!state.items.length) return;
+      state.lightboxIndex = Math.min(Math.max(0, index), state.items.length - 1);
+      renderLightbox();
+      openModal("gallery-lightbox", "#lightbox-slideshow");
+    }
+
+    function moveLightbox(step) {
+      if (!state.items.length) return;
+      state.lightboxIndex = (state.lightboxIndex + step + state.items.length) % state.items.length;
+      renderLightbox();
+    }
+
+    function updateLightboxFavorite() {
+      const source = state.items[state.lightboxIndex];
+      const favorite = state.favorites.includes(source);
+      byId("lightbox-favorite").textContent = favorite ? "♥ Favorited" : "♡ Favorite";
+    }
+
+    async function toggleFavorite() {
+      const source = sanitizeMediaSource(state.items[state.lightboxIndex]);
+      if (!source || /\.mp4(?:$|[?#])/i.test(source)) return;
+      const enabled = !state.favorites.includes(source);
+
+      state.favorites = enabled
+        ? [...state.favorites, source]
+        : state.favorites.filter((item) => item !== source);
+      state.favorites = [...new Set(state.favorites)];
+      updateFavoriteCount();
+      updateLightboxFavorite();
+
+      try {
+        localStorage.setItem("our_story_favorites", JSON.stringify(state.favorites));
+        await LibraryRealtime.setFavorite(source, enabled);
+      } catch (error) {
+        console.error(error);
+        showToast("Favorite changed locally, but cloud sync needs attention.", "error");
+      }
+
+      if (state.mode === "favorites" && !enabled) {
+        state.items = [...state.favorites];
+        if (!state.items.length) {
+          closeModal("gallery-lightbox");
+          renderFavorites();
+        }
+      }
+    }
+
+    function toggleLightboxZoom() {
+      const image = byId("lightbox-media").querySelector("img");
+      if (!image) return;
+      image.classList.toggle("is-zoomed");
+      byId("lightbox-zoom").textContent = image.classList.contains("is-zoomed") ? "Fit" : "Zoom";
+    }
+
+    function toggleSlideshow() {
+      if (state.slideshowId) {
+        stopSlideshow();
+        return;
+      }
+      byId("lightbox-slideshow").textContent = "Pause";
+      state.slideshowId = setInterval(() => moveLightbox(1), 3000);
+    }
+
+    function stopSlideshow() {
+      if (state.slideshowId) clearInterval(state.slideshowId);
+      state.slideshowId = null;
+      byId("lightbox-slideshow").textContent = "Slideshow";
+    }
+
+    function toggleMusic() {
+      if (music.paused) {
+        music.play().then(syncMusicButtons).catch(() => showToast("Tap again to allow audio playback.", "error"));
+      } else {
+        music.pause();
+        syncMusicButtons();
+      }
+    }
+
+    function syncMusicButtons() {
+      const playing = !music.paused;
+      byId("music-button").textContent = playing ? "❚❚" : "▶";
+      byId("nav-music-button").textContent = playing ? "Pause" : "Music";
+    }
+
+    async function logout() {
+      try {
+        await FirebaseSession.signOut();
+      } finally {
+        location.replace("login.html");
+      }
+    }
+
+    function bindEvents() {
+      byId("album-grid").addEventListener("click", (event) => {
+        const album = event.target.closest("[data-album-id]");
+        if (album) openAlbum(album.dataset.albumId);
+        const month = event.target.closest("[data-month-id]");
+        if (month) openMonth(month.dataset.monthId);
+      });
+
+      byId("media-grid").addEventListener("click", (event) => {
+        const media = event.target.closest("[data-media-index]");
+        if (media) openLightbox(Number(media.dataset.mediaIndex));
+      });
+
+      byId("photos-tab-button").addEventListener("click", () => {
+        updateTabUrl("photos");
+        renderAlbums();
+      });
+      byId("videos-tab-button").addEventListener("click", renderVideos);
+      byId("favorites-button").addEventListener("click", renderFavorites);
+      byId("back-button").addEventListener("click", goBack);
+
+      byId("gallery-search").addEventListener("input", (event) => {
+        state.search = event.target.value.trim();
+        if (state.mode === "months") renderMonths();
+        else renderAlbums();
+      });
+
+      byId("tone-filter").addEventListener("change", (event) => {
+        state.tone = event.target.value;
+        if (state.mode === "media" || state.mode === "favorites" || state.mode === "videos") renderMediaPage();
+        if (byId("gallery-lightbox").classList.contains("is-open")) renderLightbox();
+      });
+
+      byId("gallery-prev").addEventListener("click", () => {
+        state.page -= 1;
+        renderMediaPage();
+        scrollTo({ top: 0, behavior: "smooth" });
+      });
+      byId("gallery-next").addEventListener("click", () => {
+        state.page += 1;
+        renderMediaPage();
+        scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      byId("lightbox-prev").addEventListener("click", () => moveLightbox(-1));
+      byId("lightbox-next").addEventListener("click", () => moveLightbox(1));
+      byId("lightbox-favorite").addEventListener("click", toggleFavorite);
+      byId("lightbox-zoom").addEventListener("click", toggleLightboxZoom);
+      byId("lightbox-slideshow").addEventListener("click", toggleSlideshow);
+      byId("lightbox-media").addEventListener("click", (event) => {
+        if (event.target.tagName === "IMG") toggleLightboxZoom();
+      });
+
+      byId("music-button").addEventListener("click", toggleMusic);
+      byId("nav-music-button").addEventListener("click", toggleMusic);
+      byId("logout-button").addEventListener("click", logout);
+
+      document.addEventListener("click", (event) => {
+        const closer = event.target.closest("[data-close-modal]");
+        if (closer) closeModal(closer.dataset.closeModal);
+        if (event.target.classList.contains("modal")) closeModal(event.target.id);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        const lightboxOpen = byId("gallery-lightbox").classList.contains("is-open");
+        if (event.key === "Escape" && lightboxOpen) closeModal("gallery-lightbox");
+        if (lightboxOpen && event.key === "ArrowLeft") moveLightbox(-1);
+        if (lightboxOpen && event.key === "ArrowRight") moveLightbox(1);
+      });
+
+      let resizeTimer;
+      addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (["media", "favorites", "videos"].includes(state.mode)) renderMediaPage();
+        }, 140);
+      });
+    }
+
+    function initializeFavoritesSync() {
+      try {
+        LibraryRealtime.init();
+        LibraryRealtime.subscribeFavorites(state.favorites, (favorites) => {
+          state.favorites = [...new Set(favorites.map(sanitizeMediaSource).filter(Boolean))];
+          localStorage.setItem("our_story_favorites", JSON.stringify(state.favorites));
+          updateFavoriteCount();
+          if (state.mode === "favorites") {
+            state.items = [...state.favorites];
+            renderMediaPage();
+          }
+          if (byId("gallery-lightbox").classList.contains("is-open")) updateLightboxFavorite();
+        });
+      } catch (error) {
+        console.error("Favorite sync could not start:", error);
+        showToast("Gallery is available, but favorites are currently local only.", "error");
+      }
+    }
+
+    function startApp() {
+      if (state.started) return;
+      state.started = true;
+      state.favorites = loadLegacyFavorites();
+
+      bindEvents();
+      updateFavoriteCount();
+
+      const requestedTab = new URLSearchParams(location.search).get("tab");
+      if (requestedTab === "videos") renderVideos();
+      else renderAlbums();
+
+      // Important: the gallery is rendered first. Favorites sync starts afterward,
+      // so a slow or unavailable database can never leave the gallery blank.
+      initializeFavoritesSync();
+    }
+
+    FirebaseSession.requireAuth({
+      loginPath: "login.html",
+      onReady: startApp
+    });
+  </script>
+</body>
+</html>

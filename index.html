@@ -1,2213 +1,1130 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="auth-pending">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Our Story | The Library of Us</title>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Quicksand:wght@300;400;500;700&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#ff4d6d',
-                        secondary: '#ffccd5',
-                        accent: '#fff0f3',
-                        paper: '#fffef2',
-                        wood: '#5d4037',
-                        dark: '#4a3a3a'
-                    },
-                    screens: {
-                        'xs': '400px'
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        :root {
-            --primary: #ff4d6d;
-            --secondary: #ffccd5;
-            --accent: #fff0f3;
-            --paper: #fffef2;
-            --wood: #5d4037;
-            --dark: #4a3a3a;
-        }
-
-        *, *::before, *::after { box-sizing: border-box; }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            min-width: 0;
-            min-height: 100vh;
-            margin: 0;
-            font-family: 'Quicksand', sans-serif;
-            background: #fdfaf8;
-            color: var(--dark);
-            overflow-x: hidden;
-        }
-
-        button, input, select, textarea { font: inherit; }
-        button { width: auto; max-width: 100%; }
-        img, video { max-width: 100%; }
-
-        button:focus-visible,
-        a:focus-visible,
-        input:focus-visible,
-        select:focus-visible,
-        textarea:focus-visible {
-            outline: 3px solid rgba(255, 77, 109, 0.24);
-            outline-offset: 3px;
-        }
-
-        .title-font {
-            font-family: 'Dancing Script', cursive;
-        }
-
-        .cursive-font {
-            font-family: 'Great Vibes', cursive;
-        }
-
-        /* Shared responsive navbar used by the timeline and gallery pages */
-        .font-signature {
-            font-family: 'Great Vibes', cursive;
-            text-transform: none;
-        }
-
-        .site-navbar {
-            position: sticky;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            background: rgba(255, 255, 255, 0.82);
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-            box-shadow: 0 4px 18px rgba(74, 58, 58, 0.05);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-        }
-
-        .nav-wrapper {
-            width: 100%;
-            max-width: 80rem;
-            min-height: 5rem;
-            margin-inline: auto;
-            padding-inline: 1.5rem;
-            display: grid;
-            grid-template-columns: minmax(9rem, 1fr) auto minmax(0, 1fr);
-            grid-template-areas: "logo counter links";
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .logo-box {
-            grid-area: logo;
-            justify-self: start;
-            width: 160px;
-            margin-top: -10px;
-            flex-shrink: 0;
-            transition: width 0.3s ease, transform 0.25s ease;
-        }
-
-        .logo-box:hover {
-            transform: translateY(-1px);
-        }
-
-        .drawing-path {
-            stroke-dasharray: 1000;
-            stroke-dashoffset: 1000;
-            animation: drawLine 6s ease-out forwards;
-            filter: drop-shadow(0 0 4px rgba(255, 77, 109, 0.2));
-        }
-
-        @keyframes drawLine {
-            to { stroke-dashoffset: 0; }
-        }
-
-        .nav-day-counter {
-            grid-area: counter;
-            justify-self: center;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.375rem;
-            padding: 0.35rem 0.8rem;
-            border: 1px solid rgba(255, 204, 213, 0.65);
-            border-radius: 999px;
-            background: rgba(255, 240, 243, 0.9);
-            color: var(--primary);
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            line-height: 1.2;
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
-
-        .gallery-nav-links {
-            grid-area: links;
-            min-width: 0;
-            justify-self: end;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: clamp(0.85rem, 2.25vw, 2rem);
-        }
-
-        .gallery-nav-control {
-            width: auto;
-            min-width: 0;
-            min-height: 2.4rem;
-            padding: 0.5rem 0;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border: 0;
-            border-bottom: 2px solid transparent;
-            background: transparent;
-            color: rgba(74, 58, 58, 0.48);
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            line-height: 1.2;
-            text-transform: uppercase;
-            text-decoration: none;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-        }
-
-        .gallery-nav-control:hover,
-        .gallery-nav-control.is-active {
-            color: var(--primary);
-            border-bottom-color: var(--primary);
-        }
-
-        .gallery-nav-control:active {
-            transform: translateY(1px);
-        }
-
-        @media (min-width: 640px) and (max-width: 1023px) {
-            .nav-wrapper {
-                min-height: auto;
-                padding-block: 0.55rem 0.45rem;
-                grid-template-columns: 1fr auto;
-                grid-template-areas:
-                    "logo counter"
-                    "links links";
-                row-gap: 0.1rem;
-            }
-
-            .gallery-nav-links {
-                width: 100%;
-                justify-self: stretch;
-                justify-content: center;
-            }
-        }
-
-        @media (max-width: 639px) {
-            .nav-wrapper {
-                min-height: auto;
-                padding: 0.5rem 0.75rem 0.35rem;
-                grid-template-columns: 1fr;
-                grid-template-areas:
-                    "logo"
-                    "links";
-                row-gap: 0.05rem;
-            }
-
-            .logo-box {
-                justify-self: center;
-                width: 132px;
-                margin-top: -8px;
-            }
-
-            .nav-day-counter {
-                display: none;
-            }
-
-            .gallery-nav-links {
-                width: 100%;
-                justify-self: stretch;
-                display: grid;
-                grid-template-columns: repeat(4, minmax(0, 1fr));
-                gap: 0.25rem;
-            }
-
-            .gallery-nav-control {
-                width: 100%;
-                min-height: 2.15rem;
-                padding-inline: 0.15rem;
-                font-size: 0.59rem;
-                letter-spacing: 0.07em;
-            }
-        }
-
-        .ui-button {
-            min-height: 2.5rem;
-            max-width: 100%;
-            padding: 0.65rem 1.15rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            border: 1px solid transparent;
-            border-radius: 999px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            line-height: 1.25;
-            letter-spacing: 0.04em;
-            text-align: center;
-            text-decoration: none;
-            overflow-wrap: anywhere;
-            cursor: pointer;
-            box-shadow: 0 4px 14px rgba(74, 58, 58, 0.07);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-        }
-
-        .ui-button:hover:not(:disabled) {
-            transform: translateY(-1px);
-            box-shadow: 0 7px 18px rgba(255, 77, 109, 0.14);
-        }
-
-        .ui-button:active:not(:disabled) { transform: translateY(0); }
-        .ui-button:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; }
-
-        .ui-button--primary {
-            border-color: var(--primary);
-            background: var(--primary);
-            color: #fff;
-        }
-
-        .ui-button--primary:hover:not(:disabled) { background: #e83f60; }
-
-        .ui-button--secondary {
-            border-color: rgba(255, 77, 109, 0.28);
-            background: #fff;
-            color: var(--primary);
-        }
-
-        .ui-button--secondary:hover:not(:disabled) { background: var(--accent); }
-
-        .ui-button--wood {
-            border-color: var(--wood);
-            background: var(--wood);
-            color: #fff;
-        }
-
-        .ui-button--compact {
-            min-height: 2rem;
-            padding: 0.38rem 0.75rem;
-            font-size: 0.66rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .icon-button {
-            flex: 0 0 auto;
-            width: 2.75rem;
-            height: 2.75rem;
-            min-width: 2.75rem;
-            min-height: 2.75rem;
-            padding: 0;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 999px;
-        }
-
-        .hero-actions {
-            width: 100%;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: stretch;
-            justify-content: center;
-            gap: 0.85rem;
-        }
-
-        .hero-action { flex: 0 1 auto; }
-
-        .floating-audio {
-            top: auto !important;
-            right: 1.5rem !important;
-            bottom: 1.5rem;
-            max-width: calc(100vw - 2rem);
-        }
-
-        #scroll-to-top {
-            right: 1.5rem !important;
-            bottom: 5.75rem !important;
-        }
-
-        .modal-actions {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: flex-end;
-            gap: 0.75rem;
-        }
-
-        #timeline-pagination-bar { flex-wrap: wrap; }
-        #timeline-pagination-bar button,
-        #prev-page-btn,
-        #next-page-btn {
-            min-height: 2.25rem;
-            width: auto;
-            max-width: 100%;
-            white-space: nowrap;
-        }
-
-        .story-footer {
-            gap: 0.75rem;
-        }
-
-        @media (max-width: 767px) {
-            .floating-audio { right: 0.75rem !important; bottom: 0.75rem; }
-
-            .hero-actions {
-                flex-direction: column;
-                align-items: center;
-                padding-inline: 0.75rem;
-            }
-
-            .hero-action { width: min(100%, 22rem); }
-
-            #timeline-form .timeline-meta-grid,
-            #timeline-form .timeline-pair-grid {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
-            .modal-actions > .ui-button { flex: 1 1 8rem; }
-
-            .story-footer {
-                padding-inline: 0.75rem !important;
-                font-size: 0.65rem !important;
-            }
-
-            #book-page-indicator { min-width: 4.5rem; text-align: center; }        }
-
-        @media (max-width: 420px) {
-            .floating-audio {
-                left: 0.75rem;
-                right: 0.75rem !important;
-                bottom: 0.75rem;
-                width: auto;
-                justify-content: center;
-            }
-
-            #scroll-to-top {
-                right: 0.75rem !important;
-                bottom: 6rem !important;
-            }
-
-            .floating-audio select { max-width: 9.5rem; }
-
-            .story-footer {
-                flex-wrap: wrap;
-                justify-content: center !important;
-            }
-
-            #book-page-indicator { order: -1; width: 100%; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                scroll-behavior: auto !important;
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--accent); }
-        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
-
-        /* Floating Hearts Background */
-        #heart-bg {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none; z-index: 0; overflow: hidden;
-        }
-        .heart {
-            position: absolute; bottom: -20px;
-            animation: floatUp linear infinite; opacity: 0.6;
-        }
-        @keyframes floatUp {
-            0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
-            100% { transform: translateY(-105vh) rotate(360deg); opacity: 0; }
-        }
-
-
-        /* Realistic timeline book covers */
-        .story-book-card {
-            position: relative;
-            isolation: isolate;
-            min-height: 17rem;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 5px 18px 18px 5px;
-            color: #fff;
-            transform-origin: left center;
-            transform-style: preserve-3d;
-            box-shadow:
-                0 18px 30px -18px rgba(35, 21, 21, 0.75),
-                0 8px 16px -10px rgba(35, 21, 21, 0.55),
-                inset 5px 0 8px rgba(0, 0, 0, 0.34);
-            transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
-        }
-
-        .story-book-card::before {
-            content: "";
-            position: absolute;
-            inset: 0 auto 0 0;
-            width: 2rem;
-            z-index: 4;
-            border-right: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 4px 0 0 4px;
-            background:
-                linear-gradient(to right, rgba(0, 0, 0, 0.42), rgba(255, 255, 255, 0.1) 46%, rgba(0, 0, 0, 0.32)),
-                repeating-linear-gradient(to bottom, transparent 0 2.6rem, rgba(255,255,255,0.14) 2.65rem 2.85rem, transparent 2.9rem 4.2rem);
-            box-shadow: inset -4px 0 6px rgba(0, 0, 0, 0.25);
-            pointer-events: none;
-        }
-
-        .story-book-card::after {
-            content: "";
-            position: absolute;
-            top: 0.35rem;
-            right: 0;
-            bottom: 0.35rem;
-            width: 0.55rem;
-            z-index: 3;
-            border-radius: 0 12px 12px 0;
-            background: repeating-linear-gradient(
-                to bottom,
-                #f9f3e7 0,
-                #f9f3e7 2px,
-                #ded4c3 3px,
-                #fffaf0 4px
-            );
-            box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
-            pointer-events: none;
-        }
-
-        .story-book-card:hover {
-            transform: translateY(-7px) rotateY(-2deg);
-            box-shadow:
-                0 28px 42px -20px rgba(35, 21, 21, 0.82),
-                0 14px 22px -14px rgba(35, 21, 21, 0.62),
-                inset 5px 0 8px rgba(0, 0, 0, 0.3);
-        }
-
-        .story-book-cover {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            flex: 1;
-            padding: 1.15rem 1.7rem 1rem 3.15rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 0.85rem;
-            border: 0;
-            background: transparent;
-            color: inherit;
-            text-align: left;
-            cursor: pointer;
-        }
-
-        .story-book-frame {
-            position: absolute;
-            inset: 0.75rem 1.15rem 0.75rem 2.65rem;
-            border: 1px solid rgba(255, 255, 255, 0.17);
-            border-radius: 10px;
-            box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.08);
-            pointer-events: none;
-        }
-
-        .story-book-ribbon {
-            position: absolute;
-            top: 0;
-            right: 2rem;
-            width: 0.9rem;
-            height: 3.7rem;
-            border-radius: 0 0 3px 3px;
-            background: rgba(255, 255, 255, 0.17);
-            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.18);
-            transition: height 0.3s ease;
-            pointer-events: none;
-        }
-
-        .story-book-card:hover .story-book-ribbon {
-            height: 4.5rem;
-        }
-
-        .story-book-kicker,
-        .story-book-photo-count {
-            width: fit-content;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 999px;
-            background: rgba(0, 0, 0, 0.2);
-            color: rgba(255, 255, 255, 0.86);
-            font-size: 0.58rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            line-height: 1.2;
-            text-transform: uppercase;
-            backdrop-filter: blur(6px);
-        }
-
-        .story-book-kicker { padding: 0.32rem 0.55rem; }
-        .story-book-photo-count { padding: 0.3rem 0.55rem; }
-
-        .story-book-title-plate {
-            position: relative;
-            padding: 0.85rem 0.75rem;
-            border-block: 1px solid rgba(255, 255, 255, 0.15);
-            text-align: center;
-        }
-
-        .story-book-title {
-            display: -webkit-box;
-            overflow: hidden;
-            color: var(--paper);
-            font-family: 'Dancing Script', cursive;
-            font-size: clamp(1.25rem, 2.2vw, 1.85rem);
-            font-weight: 700;
-            line-height: 1.08;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.28);
-            -webkit-box-orient: vertical;
-            -webkit-line-clamp: 2;
-        }
-
-        .story-book-subtitle {
-            margin-top: 0.3rem;
-            overflow: hidden;
-            color: rgba(255, 236, 240, 0.72);
-            font-size: 0.66rem;
-            font-style: italic;
-            font-weight: 500;
-            line-height: 1.3;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .story-book-summary {
-            display: -webkit-box;
-            overflow: hidden;
-            padding: 0.65rem 0.75rem;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 9px;
-            background: rgba(0, 0, 0, 0.18);
-            color: rgba(255, 254, 242, 0.84);
-            font-size: 0.72rem;
-            font-weight: 500;
-            line-height: 1.45;
-            box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.13);
-            -webkit-box-orient: vertical;
-            -webkit-line-clamp: 3;
-        }
-
-        .story-book-actions {
-            position: relative;
-            z-index: 5;
-            margin-left: 2rem;
-            padding: 0.55rem 1.2rem 0.55rem 0.8rem;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 0.85rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            background: rgba(0, 0, 0, 0.28);
-            backdrop-filter: blur(7px);
-        }
-
-        .story-book-action {
-            width: auto;
-            border: 0;
-            background: transparent;
-            color: rgba(255, 255, 255, 0.72);
-            font-size: 0.65rem;
-            font-weight: 700;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: color 0.2s ease, transform 0.2s ease;
-        }
-
-        .story-book-action:hover {
-            color: #fff;
-            transform: translateY(-1px);
-        }
-
-        .story-book-action--danger:hover {
-            color: #fecdd3;
-        }
-
-        /* Open-book reader */
-        .story-modal-shell {
-            width: min(72rem, calc(100vw - 1.5rem));
-            height: min(88dvh, 52rem);
-            min-height: 30rem;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            border: 0.65rem solid var(--wood);
-            border-radius: 1rem;
-            background: var(--paper);
-            box-shadow: 0 30px 70px rgba(35, 21, 21, 0.35);
-        }
-
-        .story-book-stage {
-            min-height: 0;
-            flex: 1;
-            padding: 1.25rem;
-            perspective: 1600px;
-        }
-
-        .story-book-spread {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            min-height: 0;
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            overflow: hidden;
-            border: 1px solid rgba(74, 58, 58, 0.12);
-            border-radius: 0.45rem;
-            background:
-                linear-gradient(90deg, rgba(93,64,55,0.035), transparent 7%, transparent 93%, rgba(93,64,55,0.035)),
-                var(--paper);
-            box-shadow:
-                inset 0 0 28px rgba(93, 64, 55, 0.08),
-                0 12px 25px rgba(74, 58, 58, 0.08);
-        }
-
-        .story-book-spread::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            width: 1rem;
-            z-index: 4;
-            transform: translateX(-50%);
-            background: linear-gradient(to right, transparent, rgba(74,58,58,0.1), transparent);
-            pointer-events: none;
-        }
-
-        .book-page-panel {
-            min-width: 0;
-            min-height: 0;
-            padding: clamp(1rem, 2.4vw, 2rem);
-            display: flex;
-            flex-direction: column;
-            overflow-y: auto;
-            overscroll-behavior: contain;
-            background:
-                linear-gradient(rgba(255,255,255,0.2), rgba(255,255,255,0.2)),
-                repeating-linear-gradient(to bottom, transparent 0 1.65rem, rgba(93,64,55,0.035) 1.7rem 1.73rem);
-            scrollbar-width: thin;
-            scrollbar-color: rgba(255,77,109,0.45) transparent;
-        }
-
-        .book-page-panel:first-of-type {
-            border-right: 1px solid rgba(74, 58, 58, 0.06);
-        }
-
-        .book-page-layout {
-            width: 100%;
-            height: 100%;
-            min-height: 0;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .book-page-body {
-            max-height: none;
-            overflow: visible;
-            color: rgba(74, 58, 58, 0.82);
-            font-size: clamp(0.82rem, 1.35vw, 0.96rem);
-            font-weight: 500;
-            line-height: 1.75;
-            text-align: justify;
-            white-space: pre-line;
-            overflow-wrap: anywhere;
-        }
-
-        .memory-photo-grid {
-            min-height: 0;
-            flex: 1;
-            display: grid;
-            grid-template-rows: repeat(2, minmax(0, 1fr));
-            gap: 0.9rem;
-        }
-
-        .memory-photo-grid.is-single {
-            grid-template-rows: minmax(0, 1fr);
-        }
-
-        .memory-polaroid {
-            width: min(100%, 22rem);
-            min-height: 0;
-            margin-inline: auto;
-            padding: 0.55rem 0.55rem 1.7rem;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            border: 1px solid rgba(74, 58, 58, 0.08);
-            background: #fff;
-            box-shadow: 0 8px 20px rgba(74, 58, 58, 0.12);
-            cursor: zoom-in;
-            transform: rotate(var(--r, 0deg));
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .memory-polaroid:hover {
-            z-index: 2;
-            transform: rotate(0deg) scale(1.015);
-            box-shadow: 0 12px 26px rgba(74, 58, 58, 0.17);
-        }
-
-        .memory-polaroid-media {
-            min-height: 0;
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            background: #f4f1ec;
-        }
-
-        .memory-polaroid-media img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .book-reader-footer {
-            flex: 0 0 auto;
-            padding: 0.7rem 1rem;
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            align-items: center;
-            gap: 0.75rem;
-            border-top: 1px solid rgba(74, 58, 58, 0.1);
-            background: rgba(93, 64, 55, 0.08);
-        }
-
-        .book-reader-footer #next-page-btn {
-            justify-self: end;
-        }
-
-        .book-reader-footer #book-page-indicator {
-            min-width: 7rem;
-            text-align: center;
-        }
-
-        @media (max-width: 899px) {
-            .story-book-card {
-                min-height: 15.5rem;
-            }
-
-            .story-modal-shell {
-                width: min(42rem, calc(100vw - 1rem));
-                height: min(91dvh, 52rem);
-                min-height: 25rem;
-                border-width: 0.42rem;
-            }
-
-            .story-book-stage {
-                padding: 0.75rem;
-            }
-
-            .story-book-spread {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
-            .story-book-spread::after {
-                display: none;
-            }
-
-            .book-page-panel {
-                padding: clamp(1rem, 4vw, 1.75rem);
-            }
-
-            #book-page-right {
-                display: none;
-            }
-        }
-
-        @media (max-width: 639px) {
-            .story-book-card {
-                min-height: 16.5rem;
-            }
-
-            .story-book-cover {
-                padding: 1rem 1.3rem 0.9rem 2.8rem;
-            }
-
-            .story-book-frame {
-                inset: 0.65rem 0.95rem 0.65rem 2.45rem;
-            }
-
-            .story-book-summary {
-                font-size: 0.68rem;
-                -webkit-line-clamp: 2;
-            }
-
-            .story-book-actions {
-                gap: 0.7rem;
-                padding-right: 0.9rem;
-            }
-
-            .story-book-action {
-                font-size: 0.61rem;
-            }
-
-            .story-modal-shell {
-                width: calc(100vw - 0.6rem);
-                height: 94dvh;
-                border-width: 0.3rem;
-                border-radius: 0.7rem;
-            }
-
-            .story-book-stage {
-                padding: 0.45rem;
-            }
-
-            .book-page-panel {
-                padding: 0.95rem;
-            }
-
-            .memory-photo-grid {
-                gap: 0.65rem;
-            }
-
-            .memory-polaroid {
-                width: 100%;
-                padding: 0.42rem 0.42rem 1.4rem;
-            }
-
-            .book-reader-footer {
-                grid-template-columns: 1fr 1fr;
-                padding: 0.6rem;
-            }
-
-            .book-reader-footer #book-page-indicator {
-                grid-column: 1 / -1;
-                grid-row: 1;
-                width: 100%;
-                min-width: 0;
-            }
-
-            .book-reader-footer #prev-page-btn,
-            .book-reader-footer #next-page-btn {
-                width: 100%;
-            }
-        }
-
-        .cursor-zoom-in { cursor: zoom-in; }
-
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes scaleIn { from { transform: scale(0.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#d94178">
+  <title>Our Story | Timeline</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase-shared.js"></script>
 </head>
+<body>
+  <nav class="site-navbar" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="Our Story home">
+        <span class="brand-mark">O</span>
+        <span class="brand-copy">
+          <span class="brand-title">Our Story</span>
+          <span class="brand-subtitle">A private keepsake</span>
+        </span>
+      </a>
 
-<body class="min-h-screen relative pb-12 flex flex-col items-center">
+      <div class="nav-links">
+        <a class="nav-link is-active" href="index.html">Story</a>
+        <a class="nav-link" href="gallery.html">Gallery</a>
+        <button id="nav-music-button" class="nav-link" type="button">Music</button>
+        <button id="logout-button" class="nav-link" type="button">Log out</button>
+      </div>
 
-    <!-- Reading Progress Ribbon -->
-    <div class="fixed top-0 left-0 h-1 bg-gradient-to-r from-primary via-pink-500 to-rose-400 z-50 transition-all duration-100" id="reading-progress" style="width: 0%;"></div>
-
-    <!-- Gallery-matched navigation -->
-    <nav class="site-navbar select-none">
-        <div class="max-w-7xl mx-auto px-4 md:px-6 nav-wrapper">
-            <a href="index.html" class="logo-box" aria-label="Our Story timeline home">
-                <svg viewBox="0 0 180 60" class="font-signature w-full h-full" aria-hidden="true">
-                    <text x="0" y="45" fill="none" stroke="#ff4d6d" stroke-width="1.5" class="drawing-path text-3xl">Our Story</text>
-                    <text id="final-text" x="0" y="45" fill="#ff4d6d" class="opacity-0 transition-opacity duration-1000 text-3xl">Our Story</text>
-                </svg>
-            </a>
-
-            <div id="live-day-counter" class="nav-day-counter">
-                ✨ <span id="nav-days-count-span">...</span> Days Together ✨
-            </div>
-
-            <div class="gallery-nav-links" aria-label="Primary navigation">
-                <a href="index.html" class="gallery-nav-control is-active" aria-current="page">Timeline</a>
-                <a href="HTML/gallery.html?tab=photos" class="gallery-nav-control">Albums</a>
-                <a href="HTML/gallery.html?tab=videos" class="gallery-nav-control">Videos</a>
-                <button type="button" onclick="triggerLogoutConfirm()" class="gallery-nav-control">Log Out</button>
-            </div>
-        </div>
-    </nav>
-
-    <div id="heart-bg"></div>
-
-    <!-- Floating Audio Score Node Tracker -->
-    <div class="floating-audio fixed top-24 right-4 z-50 bg-white/90 backdrop-blur-md p-2 rounded-full shadow-lg border border-primary/20 flex items-center gap-2 max-w-xs transition-all duration-300 hover:pr-4">
-        <button type="button" id="music-btn" onclick="toggleMusic()" aria-label="Toggle background music" class="icon-button w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center shadow-md hover:bg-opacity-90 transition-transform active:scale-95">
-            <svg id="play-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            <svg id="pause-icon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-        </button>
-        <div class="flex flex-col text-left pr-2 select-none">
-            <span class="text-[9px] font-black text-primary tracking-wide uppercase leading-tight">Background Score</span>
-            <select id="track-selector" onchange="changeTrack(this.value)" class="text-xs font-bold text-dark bg-transparent border-none focus:outline-none focus:ring-0 py-0 px-0 cursor-pointer pr-4 max-w-[120px] truncate">
-                <option value="AUDIO/bg.mp3" selected>✨ Main Theme Song</option>
-                <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">🎵 Romantic Lo-Fi Ambient</option>
-                <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3">🌸 Sweet Acoustic Garden</option>
-            </select>
-        </div>
+      <div id="firebase-status" class="sync-pill" aria-live="polite">
+        <span class="sync-dot" data-sync-dot data-state="idle"></span>
+        <span data-sync-label>Checking sync…</span>
+      </div>
     </div>
+  </nav>
 
-    <!-- Floating Back to Top Control -->
-    <button type="button" id="scroll-to-top" aria-label="Back to top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-primary text-white shadow-xl flex items-center justify-center border border-white/20 opacity-0 pointer-events-none transition-all duration-300 hover:bg-rose-600 scale-90 hover:scale-100">
-        ❤️
-    </button>
-
-    <header class="w-full text-center py-12 relative z-10 select-none">
-        <h1 class="title-font text-5xl sm:text-7xl text-primary font-bold drop-shadow-sm mb-2">The Library of Us</h1>
-        <p class="cursive-font text-2xl sm:text-3xl text-dark/80 mt-1">Every shelf holds a piece of our forever...</p>
-        
-        <div class="hero-actions mt-6 px-4">
-            <div class="inline-flex flex-col items-center bg-white/60 backdrop-blur-md border border-primary/20 px-6 py-2 rounded-2xl shadow-md text-sm font-bold text-primary tracking-wide transition-all hover:scale-105">
-                <div>✨ <span id="days-count-span">Counting...</span> Days Together ✨</div>
-                <div id="precise-breakdown-span" class="text-[11px] font-bold text-dark/60 mt-0.5"></div>
+  <main class="page-main">
+    <div class="container">
+      <section class="hero surface" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">The library of us</p>
+            <h1 id="hero-title" class="hero-title">Every chapter brought us here.</h1>
+            <p class="hero-copy">
+              A living timeline of our dates, milestones, photographs, notes, and the ordinary moments that became unforgettable.
+            </p>
+            <div class="hero-actions">
+              <button id="add-story-button" class="button button-primary" type="button">＋ Add chapter</button>
+              <button id="keepsake-button" class="button button-secondary" type="button">Open keepsake</button>
+              <button id="random-story-button" class="button button-ghost" type="button">Random memory</button>
             </div>
-            <button type="button" onclick="openKeepsakeLetter()" class="ui-button ui-button--primary hero-action animate-pulse">
-                💌 Anniversary Keepsake Envelope
-            </button>
-            <button type="button" onclick="teleportToRandomMemory()" class="ui-button ui-button--secondary hero-action">
-                🎲 Random Memory Machine
-            </button>
+          </div>
+
+          <aside class="counter-card" aria-label="Relationship counter">
+            <span id="days-count" class="counter-value">0</span>
+            <span class="counter-label">days together</span>
+            <div id="relationship-detail" class="counter-detail">Counting our time together…</div>
+          </aside>
         </div>
-    </header>
+      </section>
 
-    <main class="w-full max-w-7xl px-4 grid grid-cols-1 lg:grid-cols-12 gap-8 relative z-10 flex-1">
-        
-        <!-- Story Timeline Component Grid -->
-        <section class="lg:col-span-8 flex flex-col gap-6">
-            <div class="bg-white/70 backdrop-blur-md border border-primary/10 rounded-3xl p-6 shadow-xl relative">
-                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4 border-b border-primary/10 pb-3">
-                    <div class="flex flex-col">
-                        <h2 class="title-font text-3xl text-primary font-bold flex items-center gap-2">🗺️ Story Map Archive</h2>
-                        <span id="search-counter-badge" class="text-[10px] text-dark/50 font-bold uppercase tracking-wider hidden mt-0.5"></span>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-end">
-                        <div class="relative w-full sm:w-48">
-                            <input type="text" id="story-search-input" oninput="handleSearchStories()" placeholder="🔍 Search chapters..." class="w-full px-3 py-1.5 rounded-full border border-primary/20 text-xs font-semibold focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 bg-white/80 backdrop-blur-sm">
-                        </div>
-                        <div id="year-filter-container" class="w-full sm:w-28">
-                            <!-- Populated dynamically via JS -->
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="relative min-h-[480px] w-full flex flex-col justify-between py-2 overflow-hidden">
-                    <div id="timeline-shelves-container" class="w-full relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-6">
-                        <!-- Rendered Matrix Book cards drop here dynamically via JS pagination -->
-                    </div>
-                    
-                    <!-- Grid Navigation Pagination Footer Controls Container -->
-                    <div id="timeline-pagination-bar" class="flex justify-center items-center gap-4 mt-8 pt-4 border-t border-primary/5 relative z-20">
-                        <!-- Controls dynamically populated -->
-                    </div>
-                </div>
-            </div>
-        </section>
+      <section class="stats-grid" aria-label="Journey statistics">
+        <article class="stat-card">
+          <span id="stat-chapters" class="stat-value">0</span>
+          <span class="stat-label">Chapters</span>
+        </article>
+        <article class="stat-card">
+          <span id="stat-photos" class="stat-value">0</span>
+          <span class="stat-label">Photos</span>
+        </article>
+        <article class="stat-card">
+          <span id="stat-notes" class="stat-value">0</span>
+          <span class="stat-label">Notes</span>
+        </article>
+        <article class="stat-card">
+          <span id="stat-next" class="stat-value">—</span>
+          <span class="stat-label">Next monthsary</span>
+        </article>
+      </section>
 
-        <!-- Right Side Widgets Layout Panel -->
-        <aside class="lg:col-span-4 flex flex-col gap-6">
-            <div class="bg-[#d7ccc8] border-8 border-wood rounded-3xl p-6 shadow-xl min-h-[400px] relative flex flex-col">
-                <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-wood text-white px-4 py-1 text-xs font-bold tracking-widest rounded-full uppercase shadow">
-                    📌 Love Scribbles
-                </div>
-                <div class="text-center text-xs font-semibold text-wood/80 mt-2 mb-4 border-b border-wood/20 pb-2 flex justify-between items-center px-1">
-                    <span>Tiny notes, big feelings.</span>
-                    <button type="button" onclick="openChapterForm()" class="ui-button ui-button--wood ui-button--compact">＋ Scribble</button>
-                </div>
-                <div id="scribbles-container" class="grid grid-cols-2 gap-3 overflow-y-auto max-h-[400px] flex-1 p-1">
-                    <!-- Populated via script logic framework -->
-                </div>
-            </div>
+      <section class="section surface" aria-labelledby="timeline-title">
+        <div class="section-head">
+          <div>
+            <h2 id="timeline-title" class="section-title">Our chapters</h2>
+            <p class="section-copy">Search, revisit, edit, or add a new part of the story.</p>
+          </div>
 
-            <!-- Ledger Dashboard Tracker metrics panel -->
-            <div class="bg-white/80 backdrop-blur-md border border-primary/20 rounded-3xl p-5 shadow-lg flex flex-col gap-3">
-                <h4 class="title-font text-2xl text-primary font-bold flex items-center gap-1.5 border-b border-primary/10 pb-2">📊 Archive Counter Ledger</h4>
-                <div class="grid grid-cols-2 gap-2 text-center">
-                    <div class="bg-accent/40 p-3 rounded-xl border border-primary/5">
-                        <div id="stats-monthsaries" class="text-lg font-black text-primary">0</div>
-                        <div class="text-[10px] font-bold text-dark/60 uppercase tracking-wide">Monthsaries Shared</div>
-                    </div>
-                    <div class="bg-accent/40 p-3 rounded-xl border border-primary/5">
-                        <div id="stats-scribbles" class="text-lg font-black text-primary">0</div>
-                        <div class="text-[10px] font-bold text-dark/60 uppercase tracking-wide">Scribbles Pinned</div>
-                    </div>
-                    <div class="bg-accent/40 p-3 rounded-xl border border-primary/5">
-                        <div id="stats-photos" class="text-lg font-black text-primary">0</div>
-                        <div class="text-[10px] font-bold text-dark/60 uppercase tracking-wide">Scrapbook Photos</div>
-                    </div>
-                    <div class="bg-accent/40 p-3 rounded-xl border border-primary/5">
-                        <div id="stats-chapters" class="text-lg font-black text-primary">0</div>
-                        <div class="text-[10px] font-bold text-dark/60 uppercase tracking-wide">Story Chapters</div>
-                    </div>
-                </div>
-                <div class="mt-1 pt-1.5 border-t border-primary/10 text-left">
-                    <div class="flex justify-between text-[10px] font-bold text-dark/60 mb-1">
-                        <span>⏳ MILESTONE ROADMAP TARGET</span>
-                        <span id="milestone-days-left">Calculating...</span>
-                    </div>
-                    <div class="w-full bg-secondary/30 h-2 rounded-full overflow-hidden">
-                        <div id="milestone-progress-bar" class="bg-primary h-full rounded-full transition-all duration-500" style="width: 0%"></div>
-                    </div>
-                </div>
-            </div>
-        </aside>
-    </main>
-
-    <!-- Global Alert & Confirm System Modals Architecture -->
-    <div id="global-alert-modal" class="fixed inset-0 bg-dark/60 backdrop-blur-sm hidden items-center justify-center z-[110] p-4 animate-[fadeIn_0.2s_ease-out]">
-        <div class="bg-white border-2 border-primary/20 rounded-2xl w-full max-w-sm shadow-2xl p-6 text-center animate-[scaleIn_0.2s_ease-out]">
-            <div id="global-alert-icon" class="text-3xl mb-2">⚠️</div>
-            <h3 id="global-alert-title" class="title-font text-2xl sm:text-3xl text-primary font-bold mb-2">Notification</h3>
-            <p id="global-alert-message" class="text-xs font-semibold text-dark/80 leading-relaxed mb-5"></p>
-            <button type="button" onclick="closeGlobalAlert()" class="ui-button ui-button--primary w-full">Dismiss</button>
+          <div class="toolbar">
+            <label class="search-field" aria-label="Search chapters">
+              <input id="story-search" class="field" type="search" placeholder="Search memories">
+            </label>
+            <select id="year-filter" class="select" aria-label="Filter chapters by year"></select>
+          </div>
         </div>
+
+        <div id="timeline-grid" class="timeline-grid"></div>
+
+        <div class="pagination">
+          <button id="timeline-prev" class="button button-secondary button-small" type="button">Previous</button>
+          <span id="timeline-page-info" class="page-info">Page 1 of 1</span>
+          <button id="timeline-next" class="button button-secondary button-small" type="button">Next</button>
+        </div>
+      </section>
+
+      <section class="section surface" aria-labelledby="notes-title">
+        <div class="section-head">
+          <div>
+            <h2 id="notes-title" class="section-title">Little notes</h2>
+            <p class="section-copy">Short messages worth keeping close.</p>
+          </div>
+          <button id="add-note-button" class="button button-secondary button-small" type="button">＋ Add note</button>
+        </div>
+        <div id="notes-grid" class="notes-grid"></div>
+      </section>
     </div>
+  </main>
 
-    <div id="global-confirm-modal" class="fixed inset-0 bg-dark/60 backdrop-blur-sm hidden items-center justify-center z-[110] p-4 animate-[fadeIn_0.2s_ease-out]">
-        <div class="bg-white border-2 border-primary/20 rounded-2xl w-full max-w-sm shadow-2xl p-6 text-center animate-[scaleIn_0.2s_ease-out]">
-            <div id="global-confirm-icon" class="text-3xl mb-2">❓</div>
-            <h3 id="global-confirm-title" class="title-font text-2xl sm:text-3xl text-primary font-bold mb-2">Are you sure?</h3>
-            <p id="global-confirm-message" class="text-xs font-semibold text-dark/80 leading-relaxed mb-5"></p>
-            <div class="flex gap-3">
-                <button type="button" onclick="handleGlobalConfirmResponse(false)" class="ui-button ui-button--secondary flex-1">Cancel</button>
-                <button type="button" onclick="handleGlobalConfirmResponse(true)" id="global-confirm-submit-btn" class="ui-button ui-button--primary flex-1">Confirm</button>
-            </div>
+  <div class="audio-control" aria-label="Background music controls">
+    <button id="music-button" class="button button-primary icon-button" type="button" aria-label="Play background music">▶</button>
+    <select id="track-selector" class="audio-select" aria-label="Choose background music">
+      <option value="AUDIO/bg.mp3">Main theme</option>
+      <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">Romantic ambient</option>
+      <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3">Soft acoustic</option>
+    </select>
+  </div>
+  <audio id="background-music" src="AUDIO/bg.mp3" loop preload="none"></audio>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Story reader -->
+  <div id="story-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="story-modal-title">
+    <section class="modal-panel modal-wide">
+      <header class="modal-head">
+        <div>
+          <p id="story-modal-date" class="eyebrow" style="margin-bottom:.2rem"></p>
+          <h2 id="story-modal-title" class="modal-title">Our chapter</h2>
         </div>
-    </div>
-
-    <!-- Modal Layout Architecture Definitions -->
-    <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 bg-dark/95 backdrop-blur-md hidden items-center justify-center z-[100] cursor-zoom-out animate-[fadeIn_0.2s_ease-out]">
-        <div class="relative max-w-4xl max-h-[85vh] p-2 flex flex-col items-center justify-center" onclick="event.stopPropagation()">
-            <button type="button" onclick="closeLightbox()" class="absolute -top-10 right-2 text-white/80 hover:text-white font-black text-xs tracking-widest select-none bg-white/10 px-3 py-1 rounded-full uppercase">✕ Close View</button>
-            <img id="lightbox-img" src="" alt="High-res Memory View" class="max-w-full max-h-[75vh] object-contain rounded shadow-2xl border border-white/10 select-none">
-            <p id="lightbox-caption" class="cursive-font text-3xl text-secondary mt-4 text-center tracking-wide drop-shadow-md">Together Forever ✨</p>
+        <button class="close-button" type="button" data-close-modal="story-modal" aria-label="Close story">×</button>
+      </header>
+      <div class="modal-body book-shell">
+        <div class="book-spread">
+          <article id="book-page-left" class="book-page"></article>
+          <article id="book-page-right" class="book-page"></article>
         </div>
-    </div>
-
-    <div id="keepsake-modal" class="fixed inset-0 bg-dark/70 backdrop-blur-sm hidden items-center justify-center z-50 p-4 transition-all duration-300">
-        <div class="bg-[#fffef2] border-[8px] border-wood rounded-2xl w-full max-w-xl shadow-2xl p-6 sm:p-8 relative max-h-[85vh] flex flex-col animate-[scaleIn_0.3s_ease-out]">
-            <button type="button" onclick="closeKeepsakeLetter()" class="absolute top-4 right-4 text-dark/40 hover:text-dark font-black text-lg select-none">✕</button>
-            <div class="w-full text-center border-b border-primary/10 pb-3 mb-4">
-                <span class="text-2xl">✉️</span>
-                <h3 class="title-font text-4xl text-primary font-bold inline-block ml-1">A Letter From The Heart</h3>
-                <p class="text-[10px] font-bold text-dark/40 tracking-widest uppercase mt-0.5">Anniversary Keepsake Capsule</p>
-            </div>
-            <div class="flex-1 overflow-y-auto pr-1 text-sm font-medium text-dark/80 leading-relaxed text-justify space-y-4 cursive-font text-2xl sm:text-3xl px-4 text-center">
-                <p class="mt-2">My Dearest,</p>
-                <p>Every single day spent on this journey with you has been an absolute treasure, filling my world with so much laughter, safety, and deep happiness.</p>
-                <p>From our very first nerves when meeting in person, to our regular hilarious daily food trips, and our gorgeous cinema photobooth date when we finally had a break from college schedules—every shelf in this library of ours holds an unforgettable testament to how perfect we are together.</p>
-                <p>Thank you for your warm late-night talks, your constant encouragement when school gets stressful, and for simply being my safe harbor. I look forward to building infinite more chapters alongside you. Happy Monthsary, my favorite forever! ❤️</p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-primary/10 text-center">
-                <span class="title-font text-2xl text-primary font-bold">Crafted with infinite love, always.</span>
-            </div>
+        <div class="book-nav">
+          <button id="book-prev" class="button button-secondary button-small" type="button">Previous</button>
+          <span id="book-page-info" class="page-info">1 / 1</span>
+          <button id="book-next" class="button button-secondary button-small" type="button">Next</button>
         </div>
-    </div>
+      </div>
+    </section>
+  </div>
 
-    <!-- Interactive Book Display Portal -->
-    <div id="story-modal" class="fixed inset-0 bg-dark/65 backdrop-blur-sm hidden items-center justify-center z-50 p-1 sm:p-3 transition-all duration-300">
-        <div class="story-modal-shell relative animate-[scaleIn_0.3s_ease-out]" role="dialog" aria-modal="true" aria-label="Story book reader">
-            <button type="button" onclick="closeStory()" aria-label="Close story book" class="absolute top-2 right-2 sm:top-3 sm:right-3 z-50 w-9 h-9 rounded-full bg-primary text-white shadow-lg hover:bg-rose-600 transition-colors">
-                ✕
-            </button>
-
-            <div class="story-book-stage">
-                <div id="story-book" class="story-book-spread">
-                    <div id="book-page-left" class="book-page-panel"></div>
-                    <div id="book-page-right" class="book-page-panel hidden"></div>
-                </div>
-            </div>
-
-            <div class="book-reader-footer">
-                <button type="button" id="prev-page-btn" onclick="flipPage(-1)" class="ui-button ui-button--secondary ui-button--compact disabled:opacity-40 disabled:pointer-events-none">
-                    ◀ Previous
-                </button>
-                <div id="book-page-indicator" class="text-xs font-bold text-dark/65">Page -- of --</div>
-                <button type="button" id="next-page-btn" onclick="flipPage(1)" class="ui-button ui-button--secondary ui-button--compact disabled:opacity-40 disabled:pointer-events-none">
-                    Next ▶
-                </button>
-            </div>
+  <!-- Add/edit story -->
+  <div id="story-form-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="story-form-title">
+    <section class="modal-panel">
+      <header class="modal-head">
+        <h2 id="story-form-title" class="modal-title">Add chapter</h2>
+        <button class="close-button" type="button" data-close-modal="story-form-modal" aria-label="Close form">×</button>
+      </header>
+      <form id="story-form" class="modal-body">
+        <input id="story-id" type="hidden">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="story-year">Year</label>
+            <input id="story-year" class="field" type="number" min="2000" max="2100" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="story-month">Month</label>
+            <select id="story-month" class="select" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="story-mood">Mood or emoji</label>
+            <input id="story-mood" class="field" type="text" maxlength="8" placeholder="🌸">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="story-date">Display date</label>
+            <input id="story-date" class="field" type="text" maxlength="80" placeholder="January 9, 2026">
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="story-title-input">Title</label>
+            <input id="story-title-input" class="field" type="text" maxlength="100" required>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="story-subtitle">Subtitle</label>
+            <input id="story-subtitle" class="field" type="text" maxlength="140">
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="story-images">Photo paths</label>
+            <textarea id="story-images" class="textarea" style="min-height:5.5rem" placeholder="One path per line, for example: TIMELINE/APRIL/1.jpg"></textarea>
+            <p class="form-help">Use the same folder paths already stored beside these website files.</p>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="story-text">Story</label>
+            <textarea id="story-text" class="textarea" required></textarea>
+          </div>
         </div>
-    </div>
+      </form>
+      <footer class="modal-foot">
+        <button class="button button-secondary" type="button" data-close-modal="story-form-modal">Cancel</button>
+        <button id="story-save-button" class="button button-primary" type="submit" form="story-form">Save chapter</button>
+      </footer>
+    </section>
+  </div>
 
-    <!-- CRUD Form: Dynamic Story Timeline Manager Form Modal Layout -->
-    <div id="timeline-modal" class="fixed inset-0 bg-dark/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4 transition-all duration-300">
-        <div class="bg-white border-2 border-primary/20 rounded-3xl w-full max-w-lg shadow-2xl p-6 relative max-h-[90vh] flex flex-col animate-[scaleIn_0.2s_ease-out]">
-            <button type="button" onclick="closeTimelineForm()" class="absolute top-4 right-4 text-dark/40 hover:text-dark font-bold text-lg">✕</button>
-            <h3 id="timeline-form-title" class="title-font text-3xl text-primary font-bold mb-3">📖 Publish a Story Book</h3>
-            
-            <form id="timeline-form" onsubmit="saveTimelineStory(event)" class="flex flex-col gap-3 overflow-y-auto pr-1 flex-1">
-                <input type="hidden" id="timeline-edit-id">
-                
-                <div class="timeline-meta-grid grid grid-cols-3 gap-3">
-                    <div>
-                        <label for="tl-year" class="block text-[10px] font-bold text-dark/60 uppercase tracking-wide mb-1">Year</label>
-                        <input type="number" id="tl-year" required min="2000" max="2099" class="w-full px-3 py-1.5 rounded-xl border border-dark/20 text-xs font-semibold focus:ring-1 focus:ring-primary/20 focus:outline-none">
-                    </div>
-                    <div>
-                        <label for="tl-month" class="block text-[10px] font-bold text-dark/60 uppercase tracking-wide mb-1">Month</label>
-                        <select id="tl-month" required class="w-full px-3 py-1.5 rounded-xl border border-dark/20 text-xs font-semibold focus:ring-1 focus:ring-primary/20 focus:outline-none bg-white">
-                            <option value="January">January</option>
-                            <option value="February">February</option>
-                            <option value="March">March</option>
-                            <option value="April">April</option>
-                            <option value="May">May</option>
-                            <option value="June">June</option>
-                            <option value="July">July</option>
-                            <option value="August">August</option>
-                            <option value="September">September</option>
-                            <option value="October">October</option>
-                            <option value="November">November</option>
-                            <option value="December">December</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="tl-mood" class="block text-[10px] font-bold text-dark/60 uppercase tracking-wide mb-1">Mood Stamp</label>
-                        <select id="tl-mood" class="w-full px-3 py-1.5 rounded-xl border border-dark/20 text-xs font-semibold focus:ring-1 focus:ring-primary/20 focus:outline-none bg-white">
-                            <option value="🌸">🌸 Sweet Romance</option>
-                            <option value="🦋">🦋 Butterflies</option>
-                            <option value="🍕">🍕 Food Trip</option>
-                            <option value="💃">💃 Big Event</option>
-                            <option value="🎬">🎬 Cozy Date</option>
-                            <option value="✨">✨ Pure Magic</option>
-                            <option value="🎄">🎄 Holiday Cozy</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div>
-                    <label for="tl-title" class="block text-[10px] font-bold text-dark/60 uppercase tracking-wide mb-1">Book Title / Headline</label>
-                    <input type="text" id="tl-title" required placeholder="e.g., THE FIRST MEET 🦋" class="w-full px-3 py-1.5 rounded-xl border border-dark/20 text-xs font-semibold focus:ring-1 focus:ring-primary/20 focus:outline-none">
-                </div>
-
-                <div class="timeline-pair-grid grid grid-cols-2 gap-3">
-                    <div>
-                        <label for="tl-subtitle" class="block text-[10px] font-bold text-dark/60 uppercase tracking-wide mb-1">Sub-caption</label>
-                        <input type="text" id="tl-subtitle" placeholder="e.g., Butterflies and her layout" class="w-full px-3 py-1.5 rounded-xl border border-dark/20 text-xs font-semibold focus:ring-1 focus:ring-primary/20 focus:outline-none">
-                    </div>
-                    <div>
-                        <label for="tl-datestring" class="block text-[10px] font-bold text-dark/60 uppercase tracking-wide mb-1">Exact Calendar Date Text</label>
-                        <input type="text" id="tl-datestring" required placeholder="e.g., August 29, 2025" class="w-full px-3 py-1.5 rounded-xl border border-dark/20 text-xs font-semibold focus:ring-1 focus:ring-primary/20 focus:outline-none">
-                    </div>
-                </div>
-
-                <div>
-                    <label for="tl-images" class="block text-[10px] font-bold text-dark/60 uppercase tracking-wide mb-1">Scrapbook Prints (Comma-separated)</label>
-                    <textarea id="tl-images" rows="2" placeholder="TIMELINE/SEPTEMBER/1.jpg, TIMELINE/SEPTEMBER/2.jpg" class="w-full px-3 py-1.5 rounded-xl border border-dark/20 text-xs font-medium focus:ring-1 focus:ring-primary/20 focus:outline-none resize-none"></textarea>
-                </div>
-
-                <div>
-                    <label for="tl-text" class="block text-[10px] font-bold text-dark/60 uppercase tracking-wide mb-1">The Memory / Narrative Text Journal Log Entry</label>
-                    <textarea id="tl-text" rows="4" required placeholder="Write the comprehensive story detailing what made this milestone month so precious..." class="w-full px-3 py-1.5 rounded-xl border border-dark/20 text-xs font-medium focus:ring-1 focus:ring-primary/20 focus:outline-none resize-none leading-relaxed"></textarea>
-                </div>
-
-                <div class="modal-actions mt-2 pt-2 border-t border-neutral-100">
-                    <button type="button" onclick="closeTimelineForm()" class="ui-button ui-button--secondary">Cancel</button>
-                    <button type="submit" class="ui-button ui-button--primary">Shelve Story Book</button>
-                </div>
-            </form>
+  <!-- Note form -->
+  <div id="note-form-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="note-form-title">
+    <section class="modal-panel modal-small">
+      <header class="modal-head">
+        <h2 id="note-form-title" class="modal-title">Add note</h2>
+        <button class="close-button" type="button" data-close-modal="note-form-modal" aria-label="Close form">×</button>
+      </header>
+      <form id="note-form" class="modal-body">
+        <input id="note-id" type="hidden">
+        <div class="form-group">
+          <label class="form-label" for="note-color">Note color</label>
+          <input id="note-color" class="field" type="color" value="#fbe9ef">
         </div>
-    </div>
-
-    <!-- Note Form Modal -->
-    <div id="chapter-modal" class="fixed inset-0 bg-dark/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4 transition-all duration-300">
-        <div class="bg-white border-2 border-primary/20 rounded-3xl w-full max-w-md shadow-2xl p-6 relative animate-[scaleIn_0.2s_ease-out]">
-            <button type="button" onclick="closeChapterForm()" class="absolute top-4 right-4 text-dark/40 hover:text-dark font-bold text-lg">✕</button>
-            <h3 id="modal-form-title" class="title-font text-3xl text-primary font-bold mb-4">✍️ Scribble a Note</h3>
-            
-            <form id="chapter-form" onsubmit="saveChapter(event)" class="flex flex-col gap-4">
-                <input type="hidden" id="edit-id">
-                <div>
-                    <label class="block text-xs font-bold text-dark/60 uppercase tracking-wide mb-1">Select Note Style / Color</label>
-                    <div class="flex gap-2.5 py-1">
-                        <button type="button" onclick="selectColor('#fff9c4')" class="w-7 h-7 rounded-full bg-[#fff9c4] border-2 border-dark/30 transition transform scale-110 shadow-sm color-dot" data-color="#fff9c4"></button>
-                        <button type="button" onclick="selectColor('#ffcdd2')" class="w-7 h-7 rounded-full bg-[#ffcdd2] border border-transparent transition transform hover:scale-110 shadow-sm color-dot" data-color="#ffcdd2"></button>
-                        <button type="button" onclick="selectColor('#e1bee7')" class="w-7 h-7 rounded-full bg-[#e1bee7] border border-transparent transition transform hover:scale-110 shadow-sm color-dot" data-color="#e1bee7"></button>
-                        <button type="button" onclick="selectColor('#b2dfdb')" class="w-7 h-7 rounded-full bg-[#b2dfdb] border border-transparent transition transform hover:scale-110 shadow-sm color-dot" data-color="#b2dfdb"></button>
-                        <button type="button" onclick="selectColor('#ffe0b2')" class="w-7 h-7 rounded-full bg-[#ffe0b2] border border-transparent transition transform hover:scale-110 shadow-sm color-dot" data-color="#ffe0b2"></button>
-                    </div>
-                    <input type="hidden" id="note-color-val" value="#fff9c4">
-                </div>
-
-                <div>
-                    <label for="form-content" class="block text-xs font-bold text-dark/60 uppercase tracking-wide mb-1">Your message / scribble</label>
-                    <textarea id="form-content" rows="4" required placeholder="Write a short sticky note memory or romantic thought here..." class="w-full px-3 py-2 rounded-xl border border-dark/20 text-sm font-medium focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 resize-none"></textarea>
-                </div>
-
-                <div class="modal-actions mt-2">
-                    <button type="button" onclick="closeChapterForm()" class="ui-button ui-button--secondary">Cancel</button>
-                    <button type="submit" class="ui-button ui-button--primary">Pin to Corkboard</button>
-                </div>
-            </form>
+        <div class="form-group" style="margin-top:.75rem">
+          <label class="form-label" for="note-text">Message</label>
+          <textarea id="note-text" class="textarea" maxlength="500" required></textarea>
         </div>
-    </div>
+      </form>
+      <footer class="modal-foot">
+        <button class="button button-secondary" type="button" data-close-modal="note-form-modal">Cancel</button>
+        <button id="note-save-button" class="button button-primary" type="submit" form="note-form">Save note</button>
+      </footer>
+    </section>
+  </div>
 
-    <audio id="bg-music" loop>
-        <source src="AUDIO/bg.mp3" type="audio/mpeg">
-    </audio>
+  <!-- Keepsake -->
+  <div id="keepsake-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="keepsake-title">
+    <section class="modal-panel modal-small">
+      <header class="modal-head">
+        <h2 id="keepsake-title" class="modal-title">A letter for us</h2>
+        <button class="close-button" type="button" data-close-modal="keepsake-modal" aria-label="Close letter">×</button>
+      </header>
+      <div class="modal-body">
+        <p class="serif" style="margin:0;color:var(--rose-900);font-size:1.15rem;line-height:1.55;white-space:pre-line">To my favorite person,
 
-    <footer class="w-full text-center mt-12 text-xs font-bold text-dark/40 border-t border-primary/5 pt-6 select-none relative z-10">
-        &copy; 2026 The Library of Us &middot; Crafted with ❤️ forever.
-    </footer>
+This little library is more than a collection of dates and photographs. It is proof that ordinary days can become beautiful when they are shared with someone who feels like home.
 
-    <script>
-        if (!localStorage.getItem('user_session')) {
-            window.location.replace('login.html');
-        }
+Thank you for every laugh, every patient conversation, every adventure, and every quiet moment. I hope we never stop noticing the small things—and never stop writing new chapters together.
 
-        const monthOrder = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-        
-        const baselineInitialStoryData = [
-            {
-                id: "baseline-july-2025",
-                year: 2025,
-                month: "July",
-                title: "Our Story Begins 🌸",
-                subtitle: "The sparks that started it all",
-                dateString: "July 2025",
-                images: [],
-                text: "Every great story has a prologue, and ours began in July 2025. What started as simple check-ins and casual conversations quickly felt different. There was a unique comfort in talking to you, an effortless connection that always brightened up the day. Looking back, those tiny initial messages were the foundation of something incredibly beautiful. Who would have thought that a simple 'Hope to know you rin' would blossom into my favorite forever?",
-                mood: "🌸"
-            },
-            {
-                id: "baseline-august-2025",
-                year: 2025,
-                month: "August",
-                title: "THE FIRST MEET 🦋",
-                subtitle: "Butterflies, laughter, and your beautiful smile",
-                dateString: "August 29, 2025",
-                images: [],
-                text: "August 29, 2025—the unforgettable day we finally met in person! The nervousness was absolutely real, but the moment I saw you, all of it melted away. Sharing a meal, hearing your laugh live for the first time, and seeing your gorgeous smile made my heart race in the best way possible. That first date proved that everything we felt through our screens was ten times more magical in reality. It remains one of the best days of my entire life.",
-                mood: "🦋"
-            },
-            {
-                id: "baseline-september-2025",
-                year: 2025,
-                month: "September",
-                title: "Blossoming Connection ✨",
-                subtitle: "Finding our rhythm and sharing sweet moments",
-                dateString: "September 2025",
-                images: [
-                    "TIMELINE/SEPTEMBER/1.jpg", "TIMELINE/SEPTEMBER/2.jpg", "TIMELINE/SEPTEMBER/3.jpg",
-                    "TIMELINE/SEPTEMBER/4.jpg", "TIMELINE/SEPTEMBER/5.jpg", "TIMELINE/SEPTEMBER/6.jpg", "TIMELINE/SEPTEMBER/7.jpg"
-                ],
-                text: "September was all about deepening our bond and establishing our own sweet little routines. From our first shared meals to realizing we shared the same sense of humor and outlook, everything just felt right. Every text, call, and smile felt like building a bridge closer to each other. We were no longer just getting to know one another; we were actively becoming a major part of each other's daily happiness.",
-                mood: "✨"
-            },
-            {
-                id: "baseline-october-2025",
-                year: 2025,
-                month: "October",
-                title: "THE ACQUAINTANCE TOGETHER 💃",
-                subtitle: "First Time Makita Tinatago kong Talent HAHAHAHA",
-                dateString: "October 2025",
-                images: [
-                    "TIMELINE/OCTOBER/1.jpg", "TIMELINE/OCTOBER/2.jpg", "TIMELINE/OCTOBER/3.jpg",
-                    "TIMELINE/OCTOBER/4.jpg", "TIMELINE/OCTOBER/5.jpg", "TIMELINE/OCTOBER/6.jpg",
-                    "TIMELINE/OCTOBER/7.jpg", "TIMELINE/OCTOBER/8.jpg", "TIMELINE/OCTOBER/9.jpg"
-                ],
-                text: "October brought us closer through shared events and unforgettable memories! 'THE ACQUAINTANCE TOGETHER' was an absolute highlight. Getting to see each other dressed up, sharing the excitement of the crowd, and especially that hilarious moment—'First Time Makita Tinatago kong Talent HAHAHAHA'—made it so unforgettable. Sharing those high-energy, fun environments together made me realize how much joy you bring into my life, no matter where we are.",
-                mood: "💃"
-            },
-            {
-                id: "baseline-november-2025",
-                year: 2025,
-                month: "November",
-                title: "THE DAILY FOOD TRIP 🍕",
-                subtitle: "Ang Gastos ng Dalawa HAHAHAHAHAHAHA",
-                dateString: "November 2025",
-                images: [
-                    "TIMELINE/NOVEMBER/1.jpg", "TIMELINE/NOVEMBER/2.jpg", "TIMELINE/NOVEMBER/3.jpg",
-                    "TIMELINE/NOVEMBER/4.jpg", "TIMELINE/NOVEMBER/5.jpg", "TIMELINE/NOVEMBER/6.jpg",
-                    "TIMELINE/NOVEMBER/7.jpg", "TIMELINE/NOVEMBER/8.jpg", "TIMELINE/NOVEMBER/9.jpg"
-                ],
-                text: "November could easily be summed up as our official culinary adventure month! 'THE DAILY FOOD TRIP' became our favorite hobby, prompting the classic inside joke: 'Ang Gastos ng Dalawa HAHAHAHAHAHAHA'. Whether we were trying out new street foods, sitting down in small cafes, or treating ourselves to heavy meals, food was just an excuse to spend hours talking and laughing. Exploring different flavors together made our routine so warm and incredibly full of joy.",
-                mood: "🍕"
-            },
-            {
-                id: "baseline-december-2025",
-                year: 2025,
-                month: "December",
-                title: "Holiday Warmth & Coziness 🎄",
-                subtitle: "Ending the year with grateful hearts",
-                dateString: "December 2025",
-                images: [],
-                text: "December brought the cold winter winds, but my heart was warmer than ever because of you. Wrapping up the year 2025 made me reflect on how much my life had beautifully transformed since July. We shared holiday greetings, looked forward to what was ahead, and promised to keep standing by each other. You were, without a doubt, the greatest blessing my year had brought me, and the best gift I could ever ask for.",
-                mood: "🎄"
-            },
-            {
-                id: "baseline-january-2026",
-                year: 2026,
-                month: "January",
-                title: "A Fresh Year of Us 🌅",
-                subtitle: "New chapters, same beautiful connection",
-                dateString: "January 2026",
-                images: [],
-                text: "Stepping into 2026 felt incredibly special because it was the first new year we welcomed together. We looked back at all our milestones from 2025 and realized we were just getting started. January was filled with fresh goals, warm late-night talks, and the comforting reassurance that no matter how busy the new year got, our love and support for one another would always remain our constant safe space.",
-                mood: "✨"
-            },
-            {
-                id: "baseline-february-2026",
-                year: 2026,
-                month: "February",
-                title: "Love in the Air ❤️",
-                subtitle: "Celebrating milestones and simple days",
-                dateString: "February 2026",
-                images: [],
-                text: "February arrived with extra sweetness, reminders of affection, and gratitude for our journey. We spent our days navigating our busy college schedules while always finding time to make each other feel treasured. It isn't just about the grand romantic gestures; it's about the steady, reliable love we share every single day. Every text of support during tough school weeks made this month beautiful.",
-                mood: "🌸"
-            },
-            {
-                id: "baseline-march-2026",
-                year: 2026,
-                month: "March",
-                title: "THE FIRST CINEMA 🎬",
-                subtitle: "Our First Cinema, Photobooth, and Proper Monthsary Date",
-                dateString: "March 2026",
-                images: ["YOURS/1.jpg"],
-                text: "March 2026 hosted one of our absolute best dates yet: 'THE FIRST CINEMA'! Since we both finally had a breather from our hectic academic schedules, we went all out for a proper monthsary date. From watching a movie together in the theater to making goofy poses inside the photobooth, every single second was pure happiness. It felt amazing to just focus entirely on each other and capture memories that I will look back on forever. LET'S MAKE MEMORIES TOGETHER TODAY!",
-                mood: "🎬"
-            }
-        ];
+Always yours. ♡</p>
+      </div>
+    </section>
+  </div>
 
-        // Core Management Driver States
-        let currentYearFilter = 2026;
-        let currentTimelinePage = 0;
-        let activeStoryObj = null;
-        let currentBookPage = 0; 
-        let hasStarted = false;
-        const music = document.getElementById('bg-music');
-        let globalConfirmCallback = null;
+  <!-- Confirm -->
+  <div id="confirm-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <section class="modal-panel modal-small">
+      <div class="modal-body alert-layout">
+        <div class="alert-icon">?</div>
+        <h2 id="confirm-title" class="modal-title">Are you sure?</h2>
+        <p id="confirm-message" class="alert-message"></p>
+      </div>
+      <footer class="modal-foot">
+        <button id="confirm-cancel" class="button button-secondary" type="button">Cancel</button>
+        <button id="confirm-accept" class="button button-danger" type="button">Confirm</button>
+      </footer>
+    </section>
+  </div>
 
-        function openGlobalAlert(message, title = "Notification", icon = "⚠️") {
-            document.getElementById('global-alert-title').innerText = title;
-            document.getElementById('global-alert-message').innerText = message;
-            document.getElementById('global-alert-icon').innerText = icon;
-            document.getElementById('global-alert-modal').classList.replace('hidden', 'flex');
-        }
+  <!-- Image lightbox -->
+  <div id="image-lightbox" class="modal" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <section class="modal-panel lightbox-panel">
+      <div class="lightbox-stage">
+        <img id="lightbox-image" alt="Memory">
+        <button class="lightbox-nav prev" id="lightbox-prev" type="button" aria-label="Previous photo">‹</button>
+        <button class="lightbox-nav next" id="lightbox-next" type="button" aria-label="Next photo">›</button>
+      </div>
+      <div class="lightbox-toolbar">
+        <span id="lightbox-info">1 / 1</span>
+        <div class="lightbox-tools">
+          <button id="lightbox-zoom" class="lightbox-button" type="button">Zoom</button>
+          <button class="lightbox-button" type="button" data-close-modal="image-lightbox">Close</button>
+        </div>
+      </div>
+    </section>
+  </div>
 
-        function closeGlobalAlert() {
-            document.getElementById('global-alert-modal').classList.replace('flex', 'hidden');
-        }
+  <script>
+    "use strict";
 
-        function openGlobalConfirm(message, callback, title = "Are you sure?", icon = "❓", confirmBtnText = "Confirm") {
-            document.getElementById('global-confirm-title').innerText = title;
-            document.getElementById('global-confirm-message').innerText = message;
-            document.getElementById('global-confirm-icon').innerText = icon;
-            document.getElementById('global-confirm-submit-btn').innerText = confirmBtnText;
-            globalConfirmCallback = callback;
-            document.getElementById('global-confirm-modal').classList.replace('hidden', 'flex');
-        }
+    const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const DEFAULT_STORIES = [
+  {
+    "id": "baseline-july-2025",
+    "year": 2025,
+    "month": "July",
+    "title": "Our Story Begins 🌸",
+    "subtitle": "The sparks that started it all",
+    "dateString": "July 2025",
+    "images": [],
+    "text": "Every great story has a prologue, and ours began in July 2025. What started as simple check-ins and casual conversations quickly felt different. There was a unique comfort in talking to you, an effortless connection that always brightened up the day. Looking back, those tiny initial messages were the foundation of something incredibly beautiful. Who would have thought that a simple 'Hope to know you rin' would blossom into my favorite forever?",
+    "mood": "🌸"
+  },
+  {
+    "id": "baseline-august-2025",
+    "year": 2025,
+    "month": "August",
+    "title": "THE FIRST MEET 🦋",
+    "subtitle": "Butterflies, laughter, and your beautiful smile",
+    "dateString": "August 29, 2025",
+    "images": [],
+    "text": "August 29, 2025—the unforgettable day we finally met in person! The nervousness was absolutely real, but the moment I saw you, all of it melted away. Sharing a meal, hearing your laugh live for the first time, and seeing your gorgeous smile made my heart race in the best way possible. That first date proved that everything we felt through our screens was ten times more magical in reality. It remains one of the best days of my entire life.",
+    "mood": "🦋"
+  },
+  {
+    "id": "baseline-september-2025",
+    "year": 2025,
+    "month": "September",
+    "title": "Blossoming Connection ✨",
+    "subtitle": "Finding our rhythm and sharing sweet moments",
+    "dateString": "September 2025",
+    "images": [
+      "TIMELINE/SEPTEMBER/1.jpg",
+      "TIMELINE/SEPTEMBER/2.jpg",
+      "TIMELINE/SEPTEMBER/3.jpg",
+      "TIMELINE/SEPTEMBER/4.jpg",
+      "TIMELINE/SEPTEMBER/5.jpg",
+      "TIMELINE/SEPTEMBER/6.jpg",
+      "TIMELINE/SEPTEMBER/7.jpg"
+    ],
+    "text": "September was all about deepening our bond and establishing our own sweet little routines. From our first shared meals to realizing we shared the same sense of humor and outlook, everything just felt right. Every text, call, and smile felt like building a bridge closer to each other. We were no longer just getting to know one another; we were actively becoming a major part of each other's daily happiness.",
+    "mood": "✨"
+  },
+  {
+    "id": "baseline-october-2025",
+    "year": 2025,
+    "month": "October",
+    "title": "THE ACQUAINTANCE TOGETHER 💃",
+    "subtitle": "First Time Makita Tinatago kong Talent HAHAHAHA",
+    "dateString": "October 2025",
+    "images": [
+      "TIMELINE/OCTOBER/1.jpg",
+      "TIMELINE/OCTOBER/2.jpg",
+      "TIMELINE/OCTOBER/3.jpg",
+      "TIMELINE/OCTOBER/4.jpg",
+      "TIMELINE/OCTOBER/5.jpg",
+      "TIMELINE/OCTOBER/6.jpg",
+      "TIMELINE/OCTOBER/7.jpg",
+      "TIMELINE/OCTOBER/8.jpg",
+      "TIMELINE/OCTOBER/9.jpg"
+    ],
+    "text": "October brought us closer through shared events and unforgettable memories! 'THE ACQUAINTANCE TOGETHER' was an absolute highlight. Getting to see each other dressed up, sharing the excitement of the crowd, and especially that hilarious moment—'First Time Makita Tinatago kong Talent HAHAHAHA'—made it so unforgettable. Sharing those high-energy, fun environments together made me realize how much joy you bring into my life, no matter where we are.",
+    "mood": "💃"
+  },
+  {
+    "id": "baseline-november-2025",
+    "year": 2025,
+    "month": "November",
+    "title": "THE DAILY FOOD TRIP 🍕",
+    "subtitle": "Ang Gastos ng Dalawa HAHAHAHAHAHAHA",
+    "dateString": "November 2025",
+    "images": [
+      "TIMELINE/NOVEMBER/1.jpg",
+      "TIMELINE/NOVEMBER/2.jpg",
+      "TIMELINE/NOVEMBER/3.jpg",
+      "TIMELINE/NOVEMBER/4.jpg",
+      "TIMELINE/NOVEMBER/5.jpg",
+      "TIMELINE/NOVEMBER/6.jpg",
+      "TIMELINE/NOVEMBER/7.jpg",
+      "TIMELINE/NOVEMBER/8.jpg",
+      "TIMELINE/NOVEMBER/9.jpg"
+    ],
+    "text": "November could easily be summed up as our official culinary adventure month! 'THE DAILY FOOD TRIP' became our favorite hobby, prompting the classic inside joke: 'Ang Gastos ng Dalawa HAHAHAHAHAHAHA'. Whether we were trying out new street foods, sitting down in small cafes, or treating ourselves to heavy meals, food was just an excuse to spend hours talking and laughing. Exploring different flavors together made our routine so warm and incredibly full of joy.",
+    "mood": "🍕"
+  },
+  {
+    "id": "baseline-december-2025",
+    "year": 2025,
+    "month": "December",
+    "title": "Holiday Warmth & Coziness 🎄",
+    "subtitle": "Ending the year with grateful hearts",
+    "dateString": "December 2025",
+    "images": [],
+    "text": "December brought the cold winter winds, but my heart was warmer than ever because of you. Wrapping up the year 2025 made me reflect on how much my life had beautifully transformed since July. We shared holiday greetings, looked forward to what was ahead, and promised to keep standing by each other. You were, without a doubt, the greatest blessing my year had brought me, and the best gift I could ever ask for.",
+    "mood": "🎄"
+  },
+  {
+    "id": "baseline-january-2026",
+    "year": 2026,
+    "month": "January",
+    "title": "A Fresh Year of Us 🌅",
+    "subtitle": "New chapters, same beautiful connection",
+    "dateString": "January 2026",
+    "images": [],
+    "text": "Stepping into 2026 felt incredibly special because it was the first new year we welcomed together. We looked back at all our milestones from 2025 and realized we were just getting started. January was filled with fresh goals, warm late-night talks, and the comforting reassurance that no matter how busy the new year got, our love and support for one another would always remain our constant safe space.",
+    "mood": "✨"
+  },
+  {
+    "id": "baseline-february-2026",
+    "year": 2026,
+    "month": "February",
+    "title": "Love in the Air ❤️",
+    "subtitle": "Celebrating milestones and simple days",
+    "dateString": "February 2026",
+    "images": [],
+    "text": "February arrived with extra sweetness, reminders of affection, and gratitude for our journey. We spent our days navigating our busy college schedules while always finding time to make each other feel treasured. It isn't just about the grand romantic gestures; it's about the steady, reliable love we share every single day. Every text of support during tough school weeks made this month beautiful.",
+    "mood": "🌸"
+  },
+  {
+    "id": "baseline-march-2026",
+    "year": 2026,
+    "month": "March",
+    "title": "THE FIRST CINEMA 🎬",
+    "subtitle": "Our First Cinema, Photobooth, and Proper Monthsary Date",
+    "dateString": "March 2026",
+    "images": [
+      "YOURS/1.jpg"
+    ],
+    "text": "March 2026 hosted one of our absolute best dates yet: 'THE FIRST CINEMA'! Since we both finally had a breather from our hectic academic schedules, we went all out for a proper monthsary date. From watching a movie together in the theater to making goofy poses inside the photobooth, every single second was pure happiness. It felt amazing to just focus entirely on each other and capture memories that I will look back on forever. LET'S MAKE MEMORIES TOGETHER TODAY!",
+    "mood": "🎬"
+  }
+];
+    const DEFAULT_NOTES = [
+  {
+    "id": "sc-1",
+    "color": "#fff9c4",
+    "text": "Thank you for existing! You make my heart so happy every single day. 🥰"
+  },
+  {
+    "id": "sc-2",
+    "color": "#ffcdd2",
+    "text": "Can't wait for our next heavy culinary food trip! Always saving room for sweets with you 🍰"
+  },
+  {
+    "id": "sc-3",
+    "color": "#b2dfdb",
+    "text": "Good luck with your exams today my love! I'm always cheering for you right here! 💪🌸"
+  },
+  {
+    "id": "sc-4",
+    "color": "#ffe0b2",
+    "text": "Remember that goofy photobooth pose? Best day ever. Let's replicate it soon!"
+  }
+];
 
-        function handleGlobalConfirmResponse(approved) {
-            document.getElementById('global-confirm-modal').classList.replace('flex', 'hidden');
-            if (globalConfirmCallback) {
-                globalConfirmCallback(approved);
-                globalConfirmCallback = null;
-            }
-        }
+    const state = {
+      stories: [],
+      notes: [],
+      selectedYear: null,
+      search: "",
+      timelinePage: 1,
+      activeStory: null,
+      bookPages: [],
+      bookIndex: 0,
+      lightboxItems: [],
+      lightboxIndex: 0,
+      confirmAction: null,
+      started: false
+    };
 
-        function initDayCounter() {
-            const anniversaryDate = new Date("2026-01-09T00:00:00");
-            const today = new Date();
-            const timeDiff = today - anniversaryDate;
-            const daysCount = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
-            
-            const safeDaysCount = daysCount >= 0 ? daysCount : 0;
-            const daysEl = document.getElementById('days-count-span');
-            const navDaysEl = document.getElementById('nav-days-count-span');
-            if (daysEl) daysEl.innerText = safeDaysCount;
-            if (navDaysEl) navDaysEl.innerText = safeDaysCount;
+    const elements = {};
+    const music = document.getElementById("background-music");
 
-            let years = today.getFullYear() - anniversaryDate.getFullYear();
-            let months = today.getMonth() - anniversaryDate.getMonth();
-            let days = today.getDate() - anniversaryDate.getDate();
+    function byId(id) {
+      return document.getElementById(id);
+    }
 
-            if (days < 0) {
-                const previousMonthEnd = new Date(today.getFullYear(), today.getMonth(), 0);
-                days += previousMonthEnd.getDate();
-                months--;
-            }
-            if (months < 0) {
-                months += 12;
-                years--;
-            }
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[character]);
+    }
 
-            const breakdownEl = document.getElementById('precise-breakdown-span');
-            if (breakdownEl) {
-                if (timeDiff < 0) {
-                    breakdownEl.innerText = "Journey begins soon!";
-                } else {
-                    let segments = [];
-                    if (years > 0) segments.push(`${years} year${years > 1 ? 's' : ''}`);
-                    if (months > 0) segments.push(`${months} month${months > 1 ? 's' : ''}`);
-                    if (days > 0 || segments.length === 0) segments.push(`${days} day${days > 1 ? 's' : ''}`);
-                    breakdownEl.innerText = segments.join(', ') + " filled with love";
-                }
-            }
-        }
+    function sanitizeMediaSource(value) {
+      return window.LibraryRealtime?.sanitizeMediaSource?.(value) ||
+        String(value || "").trim().replace(/^(?:javascript|vbscript):/i, "");
+    }
 
-        function getStories() {
-            let stored = localStorage.getItem('unified_stories');
-            if (!stored) {
-                localStorage.setItem('unified_stories', JSON.stringify(baselineInitialStoryData));
-                return baselineInitialStoryData;
-            }
-            let parseStories = JSON.parse(stored);
-            return parseStories.sort((a, b) => {
-                if (parseInt(a.year) !== parseInt(b.year)) {
-                    return parseInt(a.year) - parseInt(b.year);
-                }
-                return monthOrder.indexOf(a.month) - monthOrder.indexOf(b.month);
-            });
-        }
+    function safeArray(value) {
+      return Array.isArray(value) ? value : [];
+    }
 
-        function saveStoriesToStorage(storiesArray) {
-            localStorage.setItem('unified_stories', JSON.stringify(storiesArray));
-        }
+    function sortStories(items) {
+      return [...safeArray(items)].sort((a, b) => {
+        const yearDifference = Number(a.year || 0) - Number(b.year || 0);
+        if (yearDifference) return yearDifference;
+        return MONTHS.indexOf(a.month) - MONTHS.indexOf(b.month);
+      });
+    }
 
-        function generateShelvedTimeline() {
-            const allStories = getStories();
-            const yearsSet = new Set(allStories.map(s => parseInt(s.year)));
-            const orderedYears = Array.from(yearsSet).sort((a, b) => a - b);
-            
-            if (!orderedYears.includes(parseInt(currentYearFilter)) && orderedYears.length > 0) {
-                currentYearFilter = orderedYears[orderedYears.length - 1];
-            }
+    function loadLegacyArray(key, fallback) {
+      try {
+        const value = JSON.parse(localStorage.getItem(key) || "null");
+        return Array.isArray(value) ? value : structuredClone(fallback);
+      } catch {
+        return structuredClone(fallback);
+      }
+    }
 
-            const filterContainer = document.getElementById('year-filter-container');
-            filterContainer.innerHTML = '';
-            
-            if (orderedYears.length > 0) {
-                const selectNode = document.createElement('select');
-                selectNode.id = 'year-dropdown-filter';
-                selectNode.className = 'w-full px-3 py-1.5 rounded-full border border-primary/30 text-xs font-bold text-primary focus:outline-none focus:ring-1 focus:ring-primary/20 bg-white/90 backdrop-blur-sm cursor-pointer shadow-sm';
-                
-                orderedYears.forEach(yr => {
-                    const opt = document.createElement('option');
-                    opt.value = yr;
-                    opt.innerText = `Year ${yr}`;
-                    if (parseInt(currentYearFilter) === yr) opt.selected = true;
-                    selectNode.appendChild(opt);
-                });
+    function showToast(message, type = "") {
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`.trim();
+      toast.textContent = message;
+      byId("toast-region").appendChild(toast);
+      window.setTimeout(() => toast.remove(), 3200);
+    }
 
-                selectNode.onchange = (e) => {
-                    currentYearFilter = parseInt(e.target.value);
-                    applyFilters(true);
-                };
-                filterContainer.appendChild(selectNode);
-            }
-            applyFilters(true);
-        }
+    function getFocusable(modal) {
+      return [...modal.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+        .filter((element) => !element.closest(".hidden") && element.offsetParent !== null);
+    }
 
-        function handleSearchStories() {
-            applyFilters(true);
-        }
+    function openModal(id, focusSelector) {
+      const modal = byId(id);
+      if (!modal) return;
+      modal.dataset.previousFocus = document.activeElement?.id || "";
+      modal.classList.add("is-open");
+      document.body.classList.add("modal-open");
+      const target = focusSelector ? modal.querySelector(focusSelector) : getFocusable(modal)[0];
+      window.setTimeout(() => target?.focus(), 0);
+    }
 
-        function applyFilters(resetPage = false) {
-            if (resetPage) {
-                currentTimelinePage = 0;
-            }
+    function closeModal(id) {
+      const modal = byId(id);
+      if (!modal) return;
+      modal.classList.remove("is-open");
+      if (!document.querySelector(".modal.is-open")) document.body.classList.remove("modal-open");
+      const previousId = modal.dataset.previousFocus;
+      const previous = previousId ? byId(previousId) : null;
+      if (previous && typeof previous.focus === "function") previous.focus();
+    }
 
-            const filterText = document.getElementById('story-search-input').value.toLowerCase().trim();
-            let scopeStories = getStories().filter(s => parseInt(s.year) === parseInt(currentYearFilter));
+    function askConfirmation(message, action) {
+      state.confirmAction = action;
+      byId("confirm-message").textContent = message;
+      openModal("confirm-modal", "#confirm-cancel");
+    }
 
-            if (filterText) {
-                scopeStories = scopeStories.filter(s => 
-                    s.title.toLowerCase().includes(filterText) ||
-                    s.subtitle.toLowerCase().includes(filterText) ||
-                    s.text.toLowerCase().includes(filterText) ||
-                    s.month.toLowerCase().includes(filterText)
-                );
-            }
+    function initializeDateCounter() {
+      const anniversary = new Date(window.APP_SETTINGS?.anniversaryDate || "2026-01-09T00:00:00");
+      const today = new Date();
+      const elapsed = Math.max(0, Math.floor((today - anniversary) / 86400000));
+      byId("days-count").textContent = elapsed.toLocaleString();
 
-            // Added Feature UI Response: Real-Time Dynamic Search Matches Counter
-            const counterBadge = document.getElementById('search-counter-badge');
-            if (filterText) {
-                counterBadge.innerText = `🔍 Found ${scopeStories.length} Matching Chapter Books`;
-                counterBadge.classList.remove('hidden');
-            } else {
-                counterBadge.classList.add('hidden');
-            }
+      let years = today.getFullYear() - anniversary.getFullYear();
+      let months = today.getMonth() - anniversary.getMonth();
+      let days = today.getDate() - anniversary.getDate();
+      if (days < 0) {
+        days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+        months -= 1;
+      }
+      if (months < 0) {
+        months += 12;
+        years -= 1;
+      }
 
-            renderFilteredShelfNodes(scopeStories);
-        }
+      const parts = [];
+      if (years > 0) parts.push(`${years} year${years === 1 ? "" : "s"}`);
+      if (months > 0) parts.push(`${months} month${months === 1 ? "" : "s"}`);
+      parts.push(`${Math.max(0, days)} day${days === 1 ? "" : "s"}`);
+      byId("relationship-detail").textContent = parts.join(", ") + " filled with love";
 
-        function renderFilteredShelfNodes(filteredStories) {
-            const shelfContainer = document.getElementById('timeline-shelves-container');
-            const paginationBar = document.getElementById('timeline-pagination-bar');
-            
-            shelfContainer.innerHTML = '';
-            paginationBar.innerHTML = '';
+      const next = new Date(today.getFullYear(), today.getMonth(), anniversary.getDate());
+      if (next <= today) next.setMonth(next.getMonth() + 1);
+      byId("stat-next").textContent = Math.max(0, Math.ceil((next - today) / 86400000));
+    }
 
-            if (filteredStories.length === 0) {
-                shelfContainer.innerHTML = `<div class="col-span-2 text-center text-sm font-medium text-dark/40 py-12 animate-[fadeIn_0.2s_ease-out]">No memory books match this view scope...</div>`;
-                return;
-            }
+    function updateStats() {
+      byId("stat-chapters").textContent = state.stories.length;
+      byId("stat-photos").textContent = state.stories.reduce((sum, story) => sum + safeArray(story.images).length, 0);
+      byId("stat-notes").textContent = state.notes.length;
+    }
 
-            // Grid Pagination Allocation Driver
-            const isMobileView = window.innerWidth < 768;
-            const limitPerPage = isMobileView ? 4 : 4; 
-            const totalPagesCalculated = Math.ceil(filteredStories.length / limitPerPage);
+    function refreshYearFilter() {
+      const years = [...new Set(state.stories.map((story) => Number(story.year)).filter(Boolean))].sort((a, b) => b - a);
+      if (!years.includes(Number(state.selectedYear))) state.selectedYear = years[0] || new Date().getFullYear();
 
-            if (currentTimelinePage >= totalPagesCalculated) {
-                currentTimelinePage = Math.max(0, totalPagesCalculated - 1);
-            }
+      byId("year-filter").innerHTML = years.map((year) =>
+        `<option value="${year}" ${year === Number(state.selectedYear) ? "selected" : ""}>${year}</option>`
+      ).join("");
+    }
 
-            const paginatedScopeSubset = filteredStories.slice(currentTimelinePage * limitPerPage, (currentTimelinePage + 1) * limitPerPage);
+    function getFilteredStories() {
+      const query = state.search.toLowerCase();
+      return sortStories(state.stories)
+        .filter((story) => Number(story.year) === Number(state.selectedYear))
+        .filter((story) => {
+          if (!query) return true;
+          return [story.title, story.subtitle, story.text, story.month, story.dateString]
+            .some((value) => String(value || "").toLowerCase().includes(query));
+        })
+        .reverse();
+    }
 
-            const coverGradients = [
-                'from-rose-700 via-rose-800 to-rose-950', 'from-purple-800 via-purple-900 to-indigo-950',
-                'from-teal-800 via-teal-900 to-cyan-950', 'from-emerald-800 via-emerald-900 to-green-950',
-                'from-amber-800 via-amber-900 to-orange-950', 'from-red-800 via-red-900 to-rose-950',
-                'from-pink-700 via-pink-800 to-rose-900', 'from-fuchsia-800 via-fuchsia-900 to-purple-950',
-                'from-sky-800 via-sky-900 to-blue-950', 'from-violet-800 via-violet-900 to-fuchsia-950',
-                'from-orange-800 via-orange-900 to-red-950', 'from-stone-700 via-stone-800 to-neutral-900'
-            ];
+    function timelinePageSize() {
+      if (innerWidth <= 720) return 4;
+      if (innerWidth <= 960) return 6;
+      return 9;
+    }
 
-            paginatedScopeSubset.forEach((story) => {
-                const monthIndex = monthOrder.indexOf(story.month) >= 0 ? monthOrder.indexOf(story.month) : 0;
-                const gradClass = coverGradients[monthIndex % coverGradients.length];
-                const currentMood = story.mood || '🌸';
+    function renderTimeline() {
+      refreshYearFilter();
+      const filtered = getFilteredStories();
+      const pageSize = timelinePageSize();
+      const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      state.timelinePage = Math.min(Math.max(1, state.timelinePage), pages);
+      const start = (state.timelinePage - 1) * pageSize;
+      const visible = filtered.slice(start, start + pageSize);
 
-                const shelfCardNodeHTML = `
-                    <article class="story-book-card bg-gradient-to-br ${gradClass}">
-                        <div class="story-book-frame"></div>
-                        <div class="story-book-ribbon"></div>
-
-                        <button type="button" onclick="openStory('${story.id}')" class="story-book-cover" aria-label="Open story book">
-                            <div class="relative z-10 flex items-start justify-between gap-3">
-                                <span class="story-book-kicker">${story.month} ${story.year}</span>
-                                <span class="w-8 h-8 shrink-0 rounded-full flex items-center justify-center border border-white/15 bg-white/10 text-base shadow-sm" aria-hidden="true">
-                                    ${currentMood}
-                                </span>
-                            </div>
-
-                            <div class="story-book-title-plate relative z-10">
-                                <span class="block text-[9px] font-bold uppercase tracking-[0.2em] text-white/45 mb-2">A chapter from our story</span>
-                                <h3 class="story-book-title">${story.title}</h3>
-                                <p class="story-book-subtitle">${story.subtitle || 'A memory worth keeping forever'}</p>
-                            </div>
-
-                            <div class="relative z-10">
-                                <p class="story-book-summary">${story.text}</p>
-                                <div class="mt-2 flex items-center justify-between gap-2">
-                                    <span class="text-[9px] font-bold tracking-wide text-white/55">📅 ${story.dateString}</span>
-                                    ${story.images && story.images.length > 0
-                                        ? `<span class="story-book-photo-count">🖼 ${story.images.length} photos</span>`
-                                        : `<span class="story-book-photo-count">Text chapter</span>`}
-                                </div>
-                            </div>
-                        </button>
-
-                        <div class="story-book-actions">
-                            <button type="button" onclick="event.stopPropagation(); openTimelineForm()" class="story-book-action hidden sm:inline-flex">
-                                ＋ Add
-                            </button>
-                            <button type="button" onclick="event.stopPropagation(); openTimelineForm('${story.id}')" class="story-book-action">
-                                ✏️ Edit
-                            </button>
-                            <button type="button" onclick="event.stopPropagation(); triggerDeleteTimelineStory('${story.id}')" class="story-book-action story-book-action--danger">
-                                🗑️ Burn
-                            </button>
-                        </div>
-                    </article>
-                `;
-
-                const layoutElementWrapper = document.createElement('div');
-                layoutElementWrapper.className = 'w-full h-full';
-                layoutElementWrapper.innerHTML = shelfCardNodeHTML;
-                shelfContainer.appendChild(layoutElementWrapper);
-            });
-
-            // Conditionally Render Multi-row Arrow Pagination Bar If Multi-Page Exists
-            if (totalPagesCalculated > 1) {
-                paginationBar.innerHTML = `
-                    <button onclick="navigateTimelineGridPage(-1)" ${currentTimelinePage === 0 ? 'disabled' : ''} class="px-3 py-1.5 bg-white text-primary border border-primary/20 rounded-full text-xs font-bold shadow-sm hover:bg-primary/5 disabled:opacity-40 disabled:pointer-events-none transition-all flex items-center gap-1 select-none">
-                        ◀ Previous
-                    </button>
-                    <span class="text-xs font-bold text-dark/60 bg-white/50 backdrop-blur-sm px-3 py-1 rounded-full border border-primary/10 select-none">
-                        Page ${currentTimelinePage + 1} of ${totalPagesCalculated}
+      if (!visible.length) {
+        byId("timeline-grid").innerHTML = `
+          <div class="empty-state">
+            <strong>No chapters found.</strong><br>
+            Try another search or add a new memory.
+          </div>`;
+      } else {
+        byId("timeline-grid").innerHTML = visible.map((story, index) => {
+          const coverImage = safeArray(story.images).map(sanitizeMediaSource).find(Boolean) || "";
+          const monogram = String(story.title || "Our Story").trim().charAt(0).toUpperCase() || "♡";
+          const subtitle = story.subtitle || story.dateString || "A chapter worth remembering";
+          return `
+            <article class="story-card book-tone-${index % 5}">
+              <button class="story-book-button" type="button" data-story-action="open" data-story-id="${escapeHtml(story.id)}" aria-label="Read ${escapeHtml(story.title)}">
+                <span class="story-book" aria-hidden="true">
+                  <span class="story-book-pages"></span>
+                  <span class="story-book-spine"></span>
+                  <span class="story-book-cover">
+                    <span class="story-cover-kicker">Our Story · ${escapeHtml(story.month)} ${escapeHtml(story.year)}</span>
+                    <span class="story-cover-frame">
+                      <span class="story-cover-monogram">${escapeHtml(monogram)}</span>
+                      ${coverImage ? `<img class="story-cover-image" src="${escapeHtml(coverImage)}" alt="" loading="lazy">` : ""}
                     </span>
-                    <button onclick="navigateTimelineGridPage(1)" ${currentTimelinePage === totalPagesCalculated - 1 ? 'disabled' : ''} class="px-3 py-1.5 bg-white text-primary border border-primary/20 rounded-full text-xs font-bold shadow-sm hover:bg-primary/5 disabled:opacity-40 disabled:pointer-events-none transition-all flex items-center gap-1 select-none">
-                        Next ▶
-                    </button>
-                `;
-            }
+                    <span class="story-cover-copy">
+                      <span class="story-cover-mood">${escapeHtml(story.mood || "♡")}</span>
+                      <span class="story-cover-title">${escapeHtml(story.title)}</span>
+                      <span class="story-cover-subtitle">${escapeHtml(subtitle)}</span>
+                    </span>
+                    <span class="story-cover-rule"></span>
+                    <span class="story-cover-label">Private chapter</span>
+                  </span>
+                  <span class="story-book-ribbon"></span>
+                </span>
+              </button>
+              <div class="story-card-actions">
+                <button class="button button-primary button-small" type="button" data-story-action="open" data-story-id="${escapeHtml(story.id)}">Read</button>
+                <button class="button button-secondary button-small" type="button" data-story-action="edit" data-story-id="${escapeHtml(story.id)}">Edit</button>
+                <button class="button button-danger button-small" type="button" data-story-action="delete" data-story-id="${escapeHtml(story.id)}" aria-label="Delete ${escapeHtml(story.title)}">Delete</button>
+              </div>
+            </article>`;
+        }).join("");
+      }
+
+      byId("timeline-page-info").textContent = `Page ${state.timelinePage} of ${pages}`;
+      byId("timeline-prev").disabled = state.timelinePage <= 1;
+      byId("timeline-next").disabled = state.timelinePage >= pages;
+      updateStats();
+    }
+
+    function renderNotes() {
+      if (!state.notes.length) {
+        byId("notes-grid").innerHTML = `<div class="empty-state">No notes yet. Add the first little message.</div>`;
+        updateStats();
+        return;
+      }
+
+      byId("notes-grid").innerHTML = state.notes.map((note, index) => `
+        <article class="note-card" style="background:${escapeHtml(note.color || "#fbe9ef")};--rotation:${(index % 2 ? 0.6 : -0.6)}deg">
+          <p class="note-text">${escapeHtml(note.text)}</p>
+          <div class="note-actions">
+            <button class="button button-ghost button-small" type="button" data-note-action="edit" data-note-id="${escapeHtml(note.id)}">Edit</button>
+            <button class="button button-danger button-small" type="button" data-note-action="delete" data-note-id="${escapeHtml(note.id)}">×</button>
+          </div>
+        </article>
+      `).join("");
+      updateStats();
+    }
+
+    function createBookPages(story) {
+      const pages = [];
+      const images = safeArray(story.images).map(sanitizeMediaSource).filter(Boolean);
+      const words = String(story.text || "").split(/\s+/).filter(Boolean);
+      const chunks = [];
+      let current = [];
+
+      words.forEach((word) => {
+        current.push(word);
+        if (current.join(" ").length >= 900) {
+          chunks.push(current.join(" "));
+          current = [];
         }
-
-        function navigateTimelineGridPage(directionStep) {
-            currentTimelinePage += directionStep;
-            applyFilters(false);
-        }
-
-        function teleportToRandomMemory() {
-            const stories = getStories();
-            if (stories.length === 0) {
-                openGlobalAlert("No historical archive memory books are currently shelved!", "Empty Library Layout", "📖");
-                return;
-            }
-            const randomIndex = Math.floor(Math.random() * stories.length);
-            const targetStory = stories[randomIndex];
-            
-            currentYearFilter = parseInt(targetStory.year);
-            
-            const dropdownFilter = document.getElementById('year-dropdown-filter');
-            if (dropdownFilter) dropdownFilter.value = targetStory.year;
-            
-            document.getElementById('story-search-input').value = '';
-
-            // Automatically locate the target item's subset layout page offset 
-            const scopedArray = getStories().filter(s => parseInt(s.year) === currentYearFilter);
-            const matchIndexInYear = scopedArray.findIndex(s => s.id === targetStory.id);
-            const isMobileView = window.innerWidth < 768;
-            const itemsLimit = isMobileView ? 4 : 4;
-            currentTimelinePage = Math.floor(matchIndexInYear / itemsLimit);
-
-            applyFilters(false);
-            openStory(targetStory.id);
-        }
-
-        function openStory(storyId) {
-            const allStories = getStories();
-            activeStoryObj = allStories.find(s => s.id === storyId);
-            if (!activeStoryObj) return;
-
-            currentBookPage = 0;
-            renderBookPages();
-
-            const modal = document.getElementById('story-modal');
-            modal.classList.replace('hidden', 'flex');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeStory() {
-            const modal = document.getElementById('story-modal');
-            modal.classList.replace('flex', 'hidden');
-            document.body.style.overflow = '';
-            activeStoryObj = null;
-        }
-
-        function isSinglePageBookView() {
-            return window.innerWidth < 900;
-        }
-
-        function renderBookPages() {
-            if (!activeStoryObj) return;
-
-            const leftPageEl = document.getElementById('book-page-left');
-            const rightPageEl = document.getElementById('book-page-right');
-            const pageBlocks = [];
-
-            pageBlocks.push({
-                type: 'text',
-                title: activeStoryObj.title,
-                subtitle: activeStoryObj.subtitle,
-                date: activeStoryObj.dateString,
-                body: activeStoryObj.text
-            });
-
-            if (activeStoryObj.images && activeStoryObj.images.length > 0) {
-                const imgs = activeStoryObj.images;
-                const itemsPerBlock = 2; 
-                for (let i = 0; i < imgs.length; i += itemsPerBlock) {
-                    pageBlocks.push({
-                        type: 'photos',
-                        images: imgs.slice(i, i + itemsPerBlock)
-                    });
-                }
-            }
-
-            pageBlocks.push({
-                type: 'footer',
-                message: "LET'S MAKE MEMORIES TOGETHER TODAY!"
-            });
-
-            const totalPageBlocks = pageBlocks.length;
-            const isMobile = isSinglePageBookView();
-
-            if (isMobile) {
-                if (currentBookPage >= totalPageBlocks) currentBookPage = totalPageBlocks - 1;
-                if (currentBookPage < 0) currentBookPage = 0;
-
-                leftPageEl.innerHTML = buildPageHTML(pageBlocks[currentBookPage], currentBookPage + 1, totalPageBlocks);
-                rightPageEl.classList.add('hidden');
-                rightPageEl.style.display = 'none';
-
-                document.getElementById('book-page-indicator').innerText = `Page ${currentBookPage + 1} / ${totalPageBlocks}`;
-                document.getElementById('prev-page-btn').disabled = (currentBookPage === 0);
-                document.getElementById('next-page-btn').disabled = (currentBookPage === totalPageBlocks - 1);
-            } else {
-                if (currentBookPage % 2 !== 0) currentBookPage--;
-                if (currentBookPage < 0) currentBookPage = 0;
-
-                let leftData = pageBlocks[currentBookPage];
-                let rightData = pageBlocks[currentBookPage + 1];
-
-                leftPageEl.innerHTML = buildPageHTML(leftData, currentBookPage + 1, totalPageBlocks);
-                
-                if (rightData) {
-                    rightPageEl.classList.remove('hidden');
-                    rightPageEl.style.display = 'flex';
-                    rightPageEl.innerHTML = buildPageHTML(rightData, currentBookPage + 2, totalPageBlocks);
-                } else {
-                    rightPageEl.classList.remove('hidden');
-                    rightPageEl.style.display = 'flex';
-                    rightPageEl.innerHTML = `
-                        <div class="flex-1 flex flex-col items-center justify-center text-center p-6 border-l border-dark/5">
-                            <div class="text-3xl text-primary/20 select-none">🌸</div>
-                            <div class="cursive-font text-xl text-dark/30 mt-2">To be continued in our next date...</div>
-                        </div>
-                    `;
-                }
-
-                const totalSpreads = Math.ceil(totalPageBlocks / 2);
-                const currentSpread = Math.floor(currentBookPage / 2) + 1;
-                document.getElementById('book-page-indicator').innerText = `Spread ${currentSpread} / ${totalSpreads}`;
-                document.getElementById('prev-page-btn').disabled = (currentBookPage === 0);
-                document.getElementById('next-page-btn').disabled = (currentBookPage + 2 >= totalPageBlocks);
-            }
-        }
-
-        function buildPageHTML(data, pageNum, total) {
-            if (!data) return '';
-
-            let content = '';
-
-            if (data.type === 'text') {
-                content = `
-                    <div class="book-page-layout">
-                        <div>
-                            <span class="block mb-1 text-[10px] font-bold uppercase tracking-[0.18em] text-primary">Chapter Notebook</span>
-                            <h2 class="title-font text-3xl sm:text-4xl text-primary font-bold leading-tight">${data.title}</h2>
-                            <p class="mt-1 text-xs font-bold italic text-primary/65">${data.subtitle || ''}</p>
-                            <p class="mt-2 mb-4 pb-3 border-b border-dark/10 text-[10px] font-black uppercase tracking-wider text-dark/35">
-                                📅 ${data.date}
-                            </p>
-                        </div>
-                        <p class="book-page-body">${data.body}</p>
-                    </div>
-                `;
-            } else if (data.type === 'photos') {
-                const photoClass = data.images.length === 1 ? 'memory-photo-grid is-single' : 'memory-photo-grid';
-                const photos = data.images.map((imgSrc, index) => {
-                    const cleanSrc = imgSrc.trim();
-                    const rotation = index % 2 === 0 ? '-1deg' : '1deg';
-
-                    return `
-                        <button type="button" onclick="openLightbox('${cleanSrc}', 'Together Forever ✨')" class="memory-polaroid" style="--r:${rotation}" aria-label="Open memory photo">
-                            <span class="memory-polaroid-media">
-                                <img src="${cleanSrc}" alt="Memory photo" loading="lazy" onerror="this.onerror=null; this.parentNode.innerHTML='<span class=\'flex h-full w-full items-center justify-center p-4 text-center text-xs font-bold text-dark/35\'>🖼️ Image could not be loaded</span>';">
-                            </span>
-                            <span class="cursive-font mt-2 text-base text-dark/75">Together Forever ✨</span>
-                        </button>
-                    `;
-                }).join('');
-
-                content = `
-                    <div class="book-page-layout">
-                        <div class="mb-3 pb-2 border-b border-dark/10">
-                            <span class="block text-[10px] font-bold uppercase tracking-[0.18em] text-primary">Memory Album</span>
-                            <p class="mt-1 text-[10px] font-semibold text-dark/40">Tap a picture to view the full image.</p>
-                        </div>
-                        <div class="${photoClass}">${photos}</div>
-                    </div>
-                `;
-            } else if (data.type === 'footer') {
-                content = `
-                    <div class="book-page-layout items-center justify-center text-center">
-                        <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-3xl text-primary animate-pulse">💝</div>
-                        <h3 class="title-font mt-4 text-3xl sm:text-4xl text-primary font-bold">Our Infinite Timeline</h3>
-                        <p class="mt-2 max-w-sm text-sm font-semibold leading-relaxed text-dark/70">
-                            Every moment with you becomes another chapter worth keeping. Let us continue filling these pages together.
-                        </p>
-                    </div>
-                `;
-            }
-
-            return `
-                <div class="book-page-layout">
-                    <div class="flex-1 min-h-0 flex flex-col">${content}</div>
-                    <div class="mt-4 pt-2 border-t border-dark/5 text-center text-[9px] font-bold tracking-[0.2em] text-dark/25">
-                        PAGE ${pageNum} OF ${total}
-                    </div>
-                </div>
-            `;
-        }
-
-        function flipPage(direction) {
-            currentBookPage += isSinglePageBookView() ? direction : (direction * 2);
-            renderBookPages();
-        }
-
-        function openLightbox(imgSrc, captionText) {
-            document.getElementById('lightbox-img').src = imgSrc;
-            document.getElementById('lightbox-caption').innerText = captionText || "Together Forever ✨";
-            document.getElementById('lightbox-modal').classList.replace('hidden', 'flex');
-        }
-
-        function closeLightbox() {
-            document.getElementById('lightbox-modal').classList.replace('flex', 'hidden');
-        }
-
-        function openKeepsakeLetter() {
-            document.getElementById('keepsake-modal').classList.replace('hidden', 'flex');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeKeepsakeLetter() {
-            document.getElementById('keepsake-modal').classList.replace('flex', 'hidden');
-            document.body.style.overflow = '';
-        }
-
-        function openTimelineForm(editId = '') {
-            const modal = document.getElementById('timeline-modal');
-            const form = document.getElementById('timeline-form');
-            const titleEl = document.getElementById('timeline-form-title');
-            
-            form.reset();
-            document.getElementById('timeline-edit-id').value = editId;
-
-            if (editId) {
-                titleEl.innerText = "✏️ Edit Chapter Book Details";
-                const target = getStories().find(s => s.id === editId);
-                if (target) {
-                    document.getElementById('tl-year').value = target.year;
-                    document.getElementById('tl-month').value = target.month;
-                    document.getElementById('tl-title').value = target.title;
-                    document.getElementById('tl-subtitle').value = target.subtitle || '';
-                    document.getElementById('tl-datestring').value = target.dateString;
-                    document.getElementById('tl-images').value = target.images ? target.images.join(', ') : '';
-                    document.getElementById('tl-text').value = target.text;
-                    document.getElementById('tl-mood').value = target.mood || "🌸";
-                }
-            } else {
-                titleEl.innerText = "📖 Shelve a New Story Book";
-                document.getElementById('tl-year').value = currentYearFilter;
-                document.getElementById('tl-month').value = "January";
-                document.getElementById('tl-mood').value = "🌸";
-            }
-
-            modal.classList.replace('hidden', 'flex');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeTimelineForm() {
-            document.getElementById('timeline-modal').classList.replace('flex', 'hidden');
-            document.body.style.overflow = '';
-        }
-
-        function saveTimelineStory(e) {
-            e.preventDefault();
-            
-            const idVal = document.getElementById('timeline-edit-id').value;
-            const yearVal = parseInt(document.getElementById('tl-year').value);
-            const monthVal = document.getElementById('tl-month').value;
-            const titleVal = document.getElementById('tl-title').value.trim();
-            const subtitleVal = document.getElementById('tl-subtitle').value.trim();
-            const dateStrVal = document.getElementById('tl-datestring').value.trim();
-            const textVal = document.getElementById('tl-text').value.trim();
-            const moodVal = document.getElementById('tl-mood').value;
-            
-            const rawImgs = document.getElementById('tl-images').value.trim();
-            const imagesArray = rawImgs ? rawImgs.split(',').map(img => img.trim()).filter(img => img.length > 0) : [];
-
-            let allStories = getStories();
-
-            const isDuplicateMonth = allStories.some(s => s.id !== idVal && parseInt(s.year) === yearVal && s.month.toLowerCase() === monthVal.toLowerCase());
-            if (isDuplicateMonth) {
-                openGlobalAlert(`An archival chapter book for ${monthVal} ${yearVal} already exists on the library shelves! Duplicated months within the same year are restricted.`, "Unique Shelf Constraint Required", "❌");
-                return;
-            }
-
-            if (idVal) {
-                allStories = allStories.map(s => {
-                    if (s.id === idVal) {
-                        return { ...s, year: yearVal, month: monthVal, title: titleVal, subtitle: subtitleVal, dateString: dateStrVal, text: textVal, images: imagesArray, mood: moodVal };
-                    }
-                    return s;
-                });
-            } else {
-                const newChapter = {
-                    id: 'custom-' + Date.now(),
-                    year: yearVal,
-                    month: monthVal,
-                    title: titleVal,
-                    subtitle: subtitleVal,
-                    dateString: dateStrVal,
-                    text: textVal,
-                    images: imagesArray,
-                    mood: moodVal
-                };
-                allStories.push(newChapter);
-            }
-
-            saveStoriesToStorage(allStories);
-            currentYearFilter = yearVal;
-            
-            generateShelvedTimeline();
-            updateJourneyStats();
-            closeTimelineForm();
-        }
-
-        function triggerDeleteTimelineStory(storyId) {
-            openGlobalConfirm(
-                "Are you absolutely certain you want to burn this story chapter book from your library archive shelves? This action cannot be undone.",
-                (confirmed) => { if (confirmed) deleteTimelineStory(storyId); },
-                "Burn Book Confirmation", "🔥", "Yes, Burn It"
-            );
-        }
-
-        function deleteTimelineStory(storyId) {
-            let allStories = getStories();
-            allStories = allStories.filter(s => s.id !== storyId);
-            saveStoriesToStorage(allStories);
-            
-            generateShelvedTimeline();
-            updateJourneyStats();
-        }
-
-        function updateJourneyStats() {
-            const allStories = getStories();
-            const scribbles = JSON.parse(localStorage.getItem('love_scribbles') || '[]');
-            
-            document.getElementById('stats-chapters').innerText = allStories.length;
-            document.getElementById('stats-scribbles').innerText = scribbles.length;
-            
-            let photoCount = 0;
-            allStories.forEach(s => { if (s.images && s.images.length) photoCount += s.images.length; });
-            document.getElementById('stats-photos').innerText = photoCount;
-
-            const anniversaryDate = new Date("2026-01-09T00:00:00");
-            const today = new Date();
-            
-            let monthsDiff = (today.getFullYear() - anniversaryDate.getFullYear()) * 12 + (today.getMonth() - anniversaryDate.getMonth());
-            if (today.getDate() < anniversaryDate.getDate()) monthsDiff--;
-            document.getElementById('stats-monthsaries').innerText = monthsDiff >= 0 ? monthsDiff : 0;
-
-            const totalDaysTogether = Math.floor((today - anniversaryDate) / (1000 * 60 * 60 * 24));
-            const nextMilestoneTarget = Math.ceil((totalDaysTogether + 1) / 50) * 50;
-            const daysRemaining = nextMilestoneTarget - totalDaysTogether;
-            
-            document.getElementById('milestone-days-left').innerText = `${daysRemaining >= 0 ? daysRemaining : 0} Days to ${nextMilestoneTarget} Days Milestone!`;
-            const progressPercent = ((50 - daysRemaining) / 50) * 100;
-            document.getElementById('milestone-progress-bar').style.width = `${Math.max(5, Math.min(progressPercent, 100))}%`;
-        }
-
-        function loadScribbles() {
-            const container = document.getElementById('scribbles-container');
-            if (!container) return;
-            
-            let scribbles = JSON.parse(localStorage.getItem('love_scribbles') || '[]');
-            
-            if (scribbles.length === 0) {
-                scribbles = [
-                    { id: 'sc-1', color: '#fff9c4', text: "Thank you for existing! You make my heart so happy every single day. 🥰" },
-                    { id: 'sc-2', color: '#ffcdd2', text: "Can't wait for our next heavy culinary food trip! Always saving room for sweets with you 🍰" },
-                    { id: 'sc-3', color: '#b2dfdb', text: "Good luck with your exams today my love! I'm always cheering for you right here! 💪🌸" },
-                    { id: 'sc-4', color: '#ffe0b2', text: "Remember that goofy photobooth pose? Best day ever. Let's replicate it soon!" }
-                ];
-                localStorage.setItem('love_scribbles', JSON.stringify(scribbles));
-            }
-
-            container.innerHTML = '';
-            scribbles.forEach(note => {
-                const card = document.createElement('div');
-                card.style.backgroundColor = note.color;
-                const rotDegree = (Math.random() * 6 - 3).toFixed(1);
-                card.className = "p-3.5 rounded-md shadow-md text-xs font-semibold text-dark/90 leading-relaxed cursor-pointer relative group transition-all duration-200 hover:scale-105 hover:shadow-xl hover:z-10 select-none flex flex-col justify-between min-h-[105px] border border-dark/5";
-                card.style.transform = `rotate(${rotDegree}deg)`;
-                card.onclick = () => triggerRemoveScribble(note.id);
-                
-                card.innerHTML = `
-                    <div class="absolute -top-2 left-1/2 transform -translate-x-1/2 text-base filter drop-shadow-sm select-none pointer-events-none">📍</div>
-                    <p class="mt-1 flex-1 break-words line-clamp-4 font-medium">${note.text}</p>
-                    <div class="text-[8px] font-bold tracking-wider text-dark/30 text-right mt-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                        🗑️ Click to tear down
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-            updateJourneyStats();
-        }
-
-        function openChapterForm() {
-            document.getElementById('edit-id').value = '';
-            document.getElementById('form-content').value = '';
-            selectColor('#fff9c4');
-            document.getElementById('chapter-modal').classList.replace('hidden', 'flex');
-        }
-
-        function closeChapterForm() {
-            document.getElementById('chapter-modal').classList.replace('flex', 'hidden');
-        }
-
-        function selectColor(colorHex) {
-            document.getElementById('note-color-val').value = colorHex;
-            document.querySelectorAll('.color-dot').forEach(dot => {
-                if (dot.getAttribute('data-color') === colorHex) {
-                    dot.classList.add('border-dark/30', 'scale-110');
-                    dot.classList.remove('border-transparent');
-                } else {
-                    dot.classList.remove('border-dark/30', 'scale-110');
-                    dot.classList.add('border-transparent');
-                }
-            });
-        }
-
-        function saveChapter(e) {
-            e.preventDefault();
-            const textContent = document.getElementById('form-content').value.trim();
-            const colorSelected = document.getElementById('note-color-val').value;
-            if (!textContent) return;
-
-            let scribbles = JSON.parse(localStorage.getItem('love_scribbles') || '[]');
-            scribbles.unshift({ id: 'sc-' + Date.now(), color: colorSelected, text: textContent });
-            localStorage.setItem('love_scribbles', JSON.stringify(scribbles));
-            
-            loadScribbles();
-            closeChapterForm();
-        }
-
-        function triggerRemoveScribble(noteId) {
-            openGlobalConfirm(
-                "Would you like to permanently tear down this scribble memory note from the corkboard?",
-                (confirmed) => { if (confirmed) removeScribble(noteId); },
-                "Tear Down Scribble Note", "📌", "Tear It Down"
-            );
-        }
-
-        function removeScribble(noteId) {
-            let scribbles = JSON.parse(localStorage.getItem('love_scribbles') || '[]');
-            localStorage.setItem('love_scribbles', JSON.stringify(scribbles.filter(n => n.id !== noteId)));
-            loadScribbles();
-        }
-
-        function initTrackSelection() {
-            const pref = localStorage.getItem('preferred_track');
-            if (pref) {
-                const selector = document.getElementById('track-selector');
-                if (selector) {
-                    selector.value = pref;
-                    document.getElementById('bg-music').src = pref;
-                }
-            }
-        }
-
-        function changeTrack(src) {
-            const wasPlaying = !music.paused;
-            music.src = src;
-            localStorage.setItem('preferred_track', src);
-            if (wasPlaying) {
-                music.play().then(() => syncAudioUI()).catch(e => console.log(e));
-            } else {
-                syncAudioUI();
-            }
-        }
-
-        function syncAudioUI() {
-            const pIcon = document.getElementById('play-icon');
-            const sIcon = document.getElementById('pause-icon');
-            if (music.paused) {
-                pIcon.classList.remove('hidden');
-                sIcon.classList.add('hidden');
-            } else {
-                pIcon.classList.add('hidden');
-                sIcon.classList.remove('hidden');
-            }
-        }
-
-        function toggleMusic() {
-            if (music.paused) {
-                music.play().then(() => syncAudioUI()).catch(err => console.log(err));
-            } else {
-                music.pause();
-            }
-            syncAudioUI();
-        }
-
-        function triggerLogoutConfirm() {
-            openGlobalConfirm(
-                "Securely lock the memory library archives and return to the login gate?",
-                (confirmed) => { if (confirmed) logout(); },
-                "Lock Dynamic Library", "🔒", "Lock Library"
-            );
-        }
-
-        function logout() {
-            localStorage.removeItem('user_session');
-            window.location.replace('login.html');
-        }
-
-        window.addEventListener('scroll', () => {
-            if (!hasStarted) {
-                music.play().then(() => syncAudioUI()).catch(e => console.log("Audio pipeline muted. Interaction needed."));
-                hasStarted = true;
-            }
-
-            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const currentScrollPos = window.scrollY;
-            const scrollPercentage = windowHeight > 0 ? (currentScrollPos / windowHeight) * 100 : 0;
-            document.getElementById('reading-progress').style.width = `${scrollPercentage}%`;
-
-            const topBtn = document.getElementById('scroll-to-top');
-            if (window.scrollY > 300) {
-                topBtn.classList.remove('opacity-0', 'pointer-events-none', 'scale-90');
-                topBtn.classList.add('opacity-100', 'scale-100');
-            } else {
-                topBtn.classList.add('opacity-0', 'pointer-events-none', 'scale-90');
-                topBtn.classList.remove('opacity-100', 'scale-100');
-            }
+      });
+      if (current.length) chunks.push(current.join(" "));
+
+      pages.push({
+        type: "cover",
+        title: story.title,
+        subtitle: story.subtitle,
+        date: story.dateString || `${story.month} ${story.year}`,
+        mood: story.mood || "♡",
+        images: images.slice(0, 2)
+      });
+
+      chunks.forEach((text, index) => {
+        pages.push({
+          type: "text",
+          title: index === 0 ? "The memory" : "Continued",
+          text,
+          images: images.slice(2 + index * 4, 2 + (index + 1) * 4)
         });
+      });
 
-        window.addEventListener('resize', () => {
-            applyFilters(false);
-            if (activeStoryObj) renderBookPages();
+      for (let index = 2 + chunks.length * 4; index < images.length; index += 4) {
+        pages.push({
+          type: "photos",
+          title: "More moments",
+          images: images.slice(index, index + 4)
         });
+      }
 
-        setInterval(() => {
-            const container = document.getElementById('heart-bg');
-            if (!container || document.querySelectorAll('.heart').length > 15) return; 
-            const h = document.createElement('div'); 
-            h.className = 'heart'; 
-            h.innerHTML = ['❤️', '💖', '🌸', '✨'][Math.floor(Math.random() * 4)];
-            h.style.left = Math.random() * 100 + "vw"; 
-            h.style.fontSize = Math.random() * 15 + 15 + "px";
-            h.style.animationDuration = (Math.random() * 4 + 6) + "s";
-            container.appendChild(h); 
-            setTimeout(() => h.remove(), 10000);
-        }, 800);
+      return pages.length ? pages : [{ type: "text", title: story.title, text: story.text || "" }];
+    }
 
-        window.onload = () => { 
-            initTrackSelection();
-            initDayCounter();
-            generateShelvedTimeline();
-            loadScribbles();
-            syncAudioUI();
+    function pageHtml(page) {
+      if (!page) return "";
+      const photos = safeArray(page.images);
+      const photoHtml = photos.length ? `
+        <div class="book-photo-grid">
+          ${photos.map((source, index) => `
+            <button class="book-photo" type="button" data-book-photo="${index}" data-photo-src="${escapeHtml(source)}">
+              <img src="${escapeHtml(source)}" alt="Story memory" loading="lazy">
+            </button>
+          `).join("")}
+        </div>` : "";
 
-            // Match the animated gallery logo reveal.
-            setTimeout(() => {
-                const finalText = document.getElementById('final-text');
-                if (finalText) finalText.classList.replace('opacity-0', 'opacity-100');
-            }, 5500);
-        };
-    </script>
+      if (page.type === "cover") {
+        return `
+          <p class="eyebrow">${escapeHtml(page.date)}</p>
+          <h3>${escapeHtml(page.mood)} ${escapeHtml(page.title)}</h3>
+          <p style="color:var(--muted);font-size:.92rem">${escapeHtml(page.subtitle || "")}</p>
+          ${photoHtml}`;
+      }
+
+      return `
+        <h3>${escapeHtml(page.title || "Our memory")}</h3>
+        ${page.text ? `<p>${escapeHtml(page.text)}</p>` : ""}
+        ${photoHtml}`;
+    }
+
+    function renderBook() {
+      const perView = innerWidth <= 720 ? 1 : 2;
+      const totalViews = Math.max(1, Math.ceil(state.bookPages.length / perView));
+      state.bookIndex = Math.min(Math.max(0, state.bookIndex), totalViews - 1);
+      const start = state.bookIndex * perView;
+
+      byId("book-page-left").innerHTML = pageHtml(state.bookPages[start]);
+      byId("book-page-right").innerHTML = perView === 2 ? pageHtml(state.bookPages[start + 1]) : "";
+      byId("book-page-right").classList.toggle("hidden", perView === 1 || !state.bookPages[start + 1]);
+      byId("book-page-info").textContent = `${state.bookIndex + 1} / ${totalViews}`;
+      byId("book-prev").disabled = state.bookIndex <= 0;
+      byId("book-next").disabled = state.bookIndex >= totalViews - 1;
+    }
+
+    function openStory(id) {
+      const story = state.stories.find((item) => String(item.id) === String(id));
+      if (!story) return;
+      state.activeStory = story;
+      state.bookPages = createBookPages(story);
+      state.bookIndex = 0;
+      byId("story-modal-title").textContent = story.title;
+      byId("story-modal-date").textContent = story.dateString || `${story.month} ${story.year}`;
+      renderBook();
+      openModal("story-modal", "#book-next");
+    }
+
+    function openStoryForm(story = null) {
+      byId("story-form").reset();
+      byId("story-id").value = story?.id || "";
+      byId("story-year").value = story?.year || new Date().getFullYear();
+      byId("story-month").value = story?.month || MONTHS[new Date().getMonth()];
+      byId("story-mood").value = story?.mood || "🌸";
+      byId("story-date").value = story?.dateString || "";
+      byId("story-title-input").value = story?.title || "";
+      byId("story-subtitle").value = story?.subtitle || "";
+      byId("story-images").value = safeArray(story?.images).join("\n");
+      byId("story-text").value = story?.text || "";
+      byId("story-form-title").textContent = story ? "Edit chapter" : "Add chapter";
+      openModal("story-form-modal", "#story-title-input");
+    }
+
+    async function saveStory(event) {
+      event.preventDefault();
+      const saveButton = byId("story-save-button");
+      saveButton.disabled = true;
+
+      const id = byId("story-id").value || `story-${Date.now()}`;
+      const images = byId("story-images").value
+        .split(/\n|,/)
+        .map(sanitizeMediaSource)
+        .filter(Boolean);
+
+      const story = {
+        id,
+        year: Number(byId("story-year").value),
+        month: byId("story-month").value,
+        mood: byId("story-mood").value.trim() || "♡",
+        dateString: byId("story-date").value.trim(),
+        title: byId("story-title-input").value.trim(),
+        subtitle: byId("story-subtitle").value.trim(),
+        images,
+        text: byId("story-text").value.trim()
+      };
+
+      try {
+        await LibraryRealtime.upsertStory(story);
+        closeModal("story-form-modal");
+        showToast("Chapter saved.");
+      } catch (error) {
+        console.error(error);
+        showToast(error.message || "Unable to save the chapter.", "error");
+      } finally {
+        saveButton.disabled = false;
+      }
+    }
+
+    function deleteStory(id) {
+      const story = state.stories.find((item) => String(item.id) === String(id));
+      if (!story) {
+        showToast("That chapter could not be found.", "error");
+        return;
+      }
+
+      askConfirmation(`Delete “${story.title}”? This cannot be undone.`, async () => {
+        const previousStories = [...state.stories];
+        state.stories = state.stories.filter((item) => String(item.id) !== String(story.id));
+        renderTimeline();
+
+        try {
+          await LibraryRealtime.deleteStory(story);
+          showToast("Chapter deleted.");
+        } catch (error) {
+          state.stories = previousStories;
+          renderTimeline();
+          console.error(error);
+          showToast(error.message || "Unable to delete the chapter.", "error");
+        }
+      });
+    }
+
+    function openNoteForm(note = null) {
+      byId("note-form").reset();
+      byId("note-id").value = note?.id || "";
+      byId("note-color").value = note?.color || "#fbe9ef";
+      byId("note-text").value = note?.text || "";
+      byId("note-form-title").textContent = note ? "Edit note" : "Add note";
+      openModal("note-form-modal", "#note-text");
+    }
+
+    async function saveNote(event) {
+      event.preventDefault();
+      const saveButton = byId("note-save-button");
+      saveButton.disabled = true;
+
+      const note = {
+        id: byId("note-id").value || `note-${Date.now()}`,
+        color: byId("note-color").value,
+        text: byId("note-text").value.trim()
+      };
+
+      try {
+        await LibraryRealtime.upsertScribble(note);
+        closeModal("note-form-modal");
+        showToast("Note saved.");
+      } catch (error) {
+        console.error(error);
+        showToast(error.message || "Unable to save the note.", "error");
+      } finally {
+        saveButton.disabled = false;
+      }
+    }
+
+    function deleteNote(id) {
+      const note = state.notes.find((item) => String(item.id) === String(id));
+      if (!note) {
+        showToast("That note could not be found.", "error");
+        return;
+      }
+
+      askConfirmation("Delete this note?", async () => {
+        const previousNotes = [...state.notes];
+        state.notes = state.notes.filter((item) => String(item.id) !== String(note.id));
+        renderNotes();
+
+        try {
+          await LibraryRealtime.deleteScribble(note);
+          showToast("Note deleted.");
+        } catch (error) {
+          state.notes = previousNotes;
+          renderNotes();
+          console.error(error);
+          showToast(error.message || "Unable to delete the note.", "error");
+        }
+      });
+    }
+
+    function openImageLightbox(source, items = null) {
+      const clean = sanitizeMediaSource(source);
+      if (!clean) return;
+      state.lightboxItems = safeArray(items).length ? items.map(sanitizeMediaSource).filter(Boolean) : [clean];
+      state.lightboxIndex = Math.max(0, state.lightboxItems.indexOf(clean));
+      renderImageLightbox();
+      openModal("image-lightbox", "#lightbox-zoom");
+    }
+
+    function renderImageLightbox() {
+      const source = state.lightboxItems[state.lightboxIndex];
+      const image = byId("lightbox-image");
+      image.classList.remove("is-zoomed");
+      image.src = source || "";
+      byId("lightbox-info").textContent = `${state.lightboxIndex + 1} / ${state.lightboxItems.length}`;
+      const multiple = state.lightboxItems.length > 1;
+      byId("lightbox-prev").classList.toggle("hidden", !multiple);
+      byId("lightbox-next").classList.toggle("hidden", !multiple);
+    }
+
+    function moveLightbox(step) {
+      if (!state.lightboxItems.length) return;
+      state.lightboxIndex = (state.lightboxIndex + step + state.lightboxItems.length) % state.lightboxItems.length;
+      renderImageLightbox();
+    }
+
+    function randomStory() {
+      if (!state.stories.length) {
+        showToast("Add a chapter first.");
+        return;
+      }
+      const story = state.stories[Math.floor(Math.random() * state.stories.length)];
+      openStory(story.id);
+    }
+
+    async function logout() {
+      try {
+        await FirebaseSession.signOut();
+      } finally {
+        location.replace("login.html");
+      }
+    }
+
+    function toggleMusic() {
+      if (music.paused) {
+        music.play().then(() => {
+          byId("music-button").textContent = "❚❚";
+          byId("nav-music-button").textContent = "Pause";
+        }).catch(() => showToast("Tap again to allow audio playback.", "error"));
+      } else {
+        music.pause();
+        byId("music-button").textContent = "▶";
+        byId("nav-music-button").textContent = "Music";
+      }
+    }
+
+    function bindEvents() {
+      byId("add-story-button").addEventListener("click", () => openStoryForm());
+      byId("add-note-button").addEventListener("click", () => openNoteForm());
+      byId("keepsake-button").addEventListener("click", () => openModal("keepsake-modal"));
+      byId("random-story-button").addEventListener("click", randomStory);
+      byId("story-form").addEventListener("submit", saveStory);
+      byId("note-form").addEventListener("submit", saveNote);
+
+      byId("story-search").addEventListener("input", (event) => {
+        state.search = event.target.value.trim();
+        state.timelinePage = 1;
+        renderTimeline();
+      });
+
+      byId("year-filter").addEventListener("change", (event) => {
+        state.selectedYear = Number(event.target.value);
+        state.timelinePage = 1;
+        renderTimeline();
+      });
+
+      byId("timeline-prev").addEventListener("click", () => {
+        state.timelinePage -= 1;
+        renderTimeline();
+      });
+      byId("timeline-next").addEventListener("click", () => {
+        state.timelinePage += 1;
+        renderTimeline();
+      });
+
+      byId("timeline-grid").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-story-action]");
+        if (!button) return;
+        const story = state.stories.find((item) => String(item.id) === String(button.dataset.storyId));
+        if (button.dataset.storyAction === "open") openStory(button.dataset.storyId);
+        if (button.dataset.storyAction === "edit" && story) openStoryForm(story);
+        if (button.dataset.storyAction === "delete") deleteStory(button.dataset.storyId);
+      });
+
+      byId("timeline-grid").addEventListener("error", (event) => {
+        if (event.target.matches(".story-cover-image")) event.target.hidden = true;
+      }, true);
+
+      byId("notes-grid").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-note-action]");
+        if (!button) return;
+        const note = state.notes.find((item) => String(item.id) === String(button.dataset.noteId));
+        if (button.dataset.noteAction === "edit" && note) openNoteForm(note);
+        if (button.dataset.noteAction === "delete") deleteNote(button.dataset.noteId);
+      });
+
+      byId("book-prev").addEventListener("click", () => {
+        state.bookIndex -= 1;
+        renderBook();
+      });
+      byId("book-next").addEventListener("click", () => {
+        state.bookIndex += 1;
+        renderBook();
+      });
+
+      byId("story-modal").addEventListener("click", (event) => {
+        const photo = event.target.closest("[data-photo-src]");
+        if (photo && state.activeStory) {
+          openImageLightbox(photo.dataset.photoSrc, safeArray(state.activeStory.images));
+        }
+      });
+
+      byId("confirm-cancel").addEventListener("click", () => {
+        state.confirmAction = null;
+        closeModal("confirm-modal");
+      });
+
+      byId("confirm-accept").addEventListener("click", async () => {
+        const button = byId("confirm-accept");
+        const action = state.confirmAction;
+        if (!action || button.disabled) return;
+        state.confirmAction = null;
+        button.disabled = true;
+        closeModal("confirm-modal");
+        try {
+          await action();
+        } finally {
+          button.disabled = false;
+        }
+      });
+
+      byId("logout-button").addEventListener("click", () => askConfirmation("Log out of Our Story?", logout));
+      byId("music-button").addEventListener("click", toggleMusic);
+      byId("nav-music-button").addEventListener("click", toggleMusic);
+      byId("track-selector").addEventListener("change", (event) => {
+        const wasPlaying = !music.paused;
+        music.src = sanitizeMediaSource(event.target.value);
+        if (wasPlaying) music.play().catch(() => {});
+      });
+
+      byId("lightbox-prev").addEventListener("click", () => moveLightbox(-1));
+      byId("lightbox-next").addEventListener("click", () => moveLightbox(1));
+      byId("lightbox-zoom").addEventListener("click", () => byId("lightbox-image").classList.toggle("is-zoomed"));
+
+      document.addEventListener("click", (event) => {
+        const closer = event.target.closest("[data-close-modal]");
+        if (closer) closeModal(closer.dataset.closeModal);
+        if (event.target.classList.contains("modal")) closeModal(event.target.id);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          const open = [...document.querySelectorAll(".modal.is-open")].pop();
+          if (open) closeModal(open.id);
+        }
+        if (byId("image-lightbox").classList.contains("is-open")) {
+          if (event.key === "ArrowLeft") moveLightbox(-1);
+          if (event.key === "ArrowRight") moveLightbox(1);
+        }
+      });
+
+      let resizeTimer;
+      addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          renderTimeline();
+          if (byId("story-modal").classList.contains("is-open")) renderBook();
+        }, 140);
+      });
+    }
+
+    function initializeSync() {
+      LibraryRealtime.init();
+
+      LibraryRealtime.subscribeStories(state.stories, (stories) => {
+        state.stories = safeArray(stories);
+        renderTimeline();
+      });
+
+      LibraryRealtime.subscribeScribbles(state.notes, (notes) => {
+        state.notes = safeArray(notes);
+        renderNotes();
+      });
+    }
+
+    function startApp() {
+      if (state.started) return;
+      state.started = true;
+
+      state.stories = loadLegacyArray("unified_stories", DEFAULT_STORIES);
+      state.notes = loadLegacyArray("love_scribbles", DEFAULT_NOTES);
+      state.selectedYear = Math.max(...state.stories.map((story) => Number(story.year) || 0), new Date().getFullYear());
+
+      byId("story-month").innerHTML = MONTHS.map((month) => `<option value="${month}">${month}</option>`).join("");
+      initializeDateCounter();
+      bindEvents();
+      renderTimeline();
+      renderNotes();
+
+      try {
+        initializeSync();
+      } catch (error) {
+        console.error("Realtime sync could not start:", error);
+        showToast("Local data is available, but cloud sync needs attention.", "error");
+      }
+    }
+
+    FirebaseSession.requireAuth({
+      loginPath: "login.html",
+      onReady: startApp
+    });
+  </script>
 </body>
 </html>
